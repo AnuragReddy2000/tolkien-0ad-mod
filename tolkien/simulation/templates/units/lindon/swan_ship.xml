@@ -27,9 +27,6 @@
     <SpecificName>Ciryatur of the Havens</SpecificName>
     <Tooltip>Warship transport for up to 20 infantry. May muster Spearmaidens and Archers aboard at full cost, including while damaged or away from friendly structures.</Tooltip>
     <Icon>units/noldor_ship_bireme.png</Icon>
-    <Requirements>
-      <Techs datatype="tokens">phase_town</Techs>
-    </Requirements>
   </Identity>
   <Trainer>
     <Entities datatype="tokens">

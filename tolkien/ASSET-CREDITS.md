@@ -51,6 +51,8 @@ notes identify the specific source files. Wildfire Games:
   [Moria recolors](art/textures/skins/skeletal/tolkien/moria_recolors_CREDITS.txt).
 - Procedural and recolored helmet materials:
   [Moria prop textures](art/textures/skins/props/helmet/MORIA_PROPS_CREDITS.txt).
+- Olog-hai Montefortino helmet, resized from 0 A.D. public art:
+  [helmet mesh](art/meshes/props/new/rome_montefortino_olog_hai_CREDITS.txt).
 - Mordor structure skin recolors:
   [Mordor structures](art/textures/skins/structural/tolkien/mordor_structures_CREDITS.txt).
 

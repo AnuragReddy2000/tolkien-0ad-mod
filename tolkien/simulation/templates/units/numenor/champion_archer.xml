@@ -35,9 +35,6 @@
     <SpecificName>Marksman of the King's House</SpecificName>
     <Tooltip>Long-range heavy archer. Devastating at distance; weak if reached by cavalry, melee, or siege. Citadel only.</Tooltip>
     <Icon>units/athen/champion_ranged.png</Icon>
-    <Requirements>
-      <Techs datatype="tokens">phase_city</Techs>
-    </Requirements>
   </Identity>
   <Resistance>
     <Entity>

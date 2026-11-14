@@ -31,9 +31,6 @@
     <SpecificName>Uruk of Lugbúrz</SpecificName>
     <Icon>units/athen/champion_infantry.png</Icon>
     <Tooltip>Mordor's quality step. Stronger than Orcs, still no match for top-tier elites pound-for-pound.</Tooltip>
-    <Requirements>
-      <Techs datatype="tokens">phase_city</Techs>
-    </Requirements>
   </Identity>
   <Resistance>
     <Entity>

@@ -12,7 +12,7 @@
   </Researcher>
   <!-- Siege roster per siege_recommendations.md / docs/factions/mordor.md:
        standard heavy catapult + Grond Phase III champion ram (both here)
-       + dual-mode Mountain Trolls (boulder-throw / clubbing, Fortress). -->
+       + pure-melee club-wielding Mountain Trolls (Fortress). -->
   <Trainer>
     <Entities datatype="tokens">
       units/{civ}/siege_catapult

@@ -649,7 +649,7 @@
               <node id="Biped_chest" name="chest" sid="chest" type="JOINT">
                 <matrix sid="transform">1 2.32709e-6 -1.271e-6 -3.41061e-13 -1.79219e-6 0.9464588 0.3228244 0.4691336 1.95419e-6 -0.3228244 0.9464588 2.98023e-8 0 0 0 1</matrix>
                 <node id="Biped_shoulder_L" name="shoulder_L" sid="shoulder_L" type="JOINT">
-                  <matrix sid="transform">0.1321156 0.9910123 0.02099379 0.1774163 0.8970047 -0.1285426 0.4229181 1.300153 0.4218155 -0.03704268 -0.9059247 0.03644686 0 0 0 1</matrix>
+                  <matrix sid="transform">0.1954014 0.9805497 0.0184638 0.6499996 0.911981 -0.1885972 0.36431 1.300153 0.3607062 -0.05434806 -0.9310947 0.03644561 0 0 0 1</matrix>
                   <node id="Biped_arm_L" name="arm_L" sid="arm_L" type="JOINT">
                     <matrix sid="transform">0.7157302 -0.6959917 0.05767175 3.8743e-7 0.6730518 0.7094564 0.2089811 1.464477 -0.1863647 -0.110758 0.9762177 -2.98023e-8 0 0 0 1</matrix>
                     <node id="Biped_forearm_L" name="forearm_L" sid="forearm_L" type="JOINT">
@@ -1022,7 +1022,7 @@
                   </extra>
                 </node>
                 <node id="Biped_shoulder_R" name="shoulder_R" sid="shoulder_R" type="JOINT">
-                  <matrix sid="transform">0.1321178 -0.9910113 -0.02099468 -0.177417 -0.8970047 -0.1285446 0.4229168 1.300152 -0.4218142 -0.03704244 -0.9059252 0.03644697 0 0 0 1</matrix>
+                  <matrix sid="transform">0.195405 -0.9805488 -0.01846405 -0.6500004 -0.9119812 -0.1886008 0.3643078 1.300152 -0.3607038 -0.05434868 -0.9310956 0.03644691 0 0 0 1</matrix>
                   <node id="Biped_arm_R" name="arm_R" sid="arm_R" type="JOINT">
                     <matrix sid="transform">0.7157319 0.6959897 -0.05767451 -5.96046e-8 -0.6730494 0.7094583 0.2089816 1.464476 0.1863667 -0.110757 0.9762174 4.47035e-8 0 0 0 1</matrix>
                     <node id="Biped_forearm_R" name="forearm_R" sid="forearm_R" type="JOINT">

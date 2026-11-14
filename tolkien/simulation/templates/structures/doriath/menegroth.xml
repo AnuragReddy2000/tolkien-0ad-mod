@@ -30,9 +30,6 @@
     <Classes datatype="tokens">CivSpecific ConquestCritical Wonder</Classes>
     <VisibleClasses datatype="tokens">Girdle</VisibleClasses>
     <Icon>structures/tholos.png</Icon>
-    <Requirements>
-      <Techs datatype="tokens">phase_city</Techs>
-    </Requirements>
   </Identity>
   <Loot>
     <stone>120</stone>

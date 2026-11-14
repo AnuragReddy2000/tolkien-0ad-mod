@@ -30,9 +30,6 @@
     <SpecificName>Elendil the Tall</SpecificName>
     <Tooltip>Strategic commander. Nearby infantry strike harder (+10%) and see farther. One hero per match.</Tooltip>
     <Icon>units/athen/hero_pericles.png</Icon>
-    <Requirements>
-      <Techs datatype="tokens">phase_city</Techs>
-    </Requirements>
   </Identity>
   <Resistance>
     <Entity>

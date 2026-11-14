@@ -30,9 +30,6 @@
     <SpecificName>Elu Thingol of Doriath</SpecificName>
     <Icon>units/gaul/hero_vercingetorix.png</Icon>
     <Tooltip>Hero of Doriath. Nearby infantry fight harder at his command (+15% hack, local only). Strong, but not overtuned alone.</Tooltip>
-    <Requirements>
-      <Techs datatype="tokens">phase_city</Techs>
-    </Requirements>
   </Identity>
   <Promotion disable="" />
   <Resistance>

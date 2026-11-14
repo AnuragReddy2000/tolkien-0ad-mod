@@ -14,7 +14,7 @@ This page records roles only; it is not a second balance target.
 | Variag Rider | `cavalry_variag_rider` | Hired Khand horse archer; Mordor's only cavalry (Civic Centre) |
 | Crebain | `scout_crebain` | Fast flying reconnaissance; no attack; Doriath camouflage hides from it until broken |
 | Black Uruk | `champion_uruk` | City-phase elite infantry |
-| Mountain Troll | `infantry_troll` | Metal-cheap bred beast; dual-mode boulder and melee siege support (Breeding Pits) |
+| Mountain Troll | `infantry_troll` | Metal-cheap bred beast; pure-melee club siege support (Breeding Pits) |
 | Olog-hai | `champion_olog_hai` | Champion troll; dread slows enemy attack cadence |
 | Siege Catapult | `siege_catapult` | Area siege |
 | Grond | `siege_grond` | Structure-only champion ram |

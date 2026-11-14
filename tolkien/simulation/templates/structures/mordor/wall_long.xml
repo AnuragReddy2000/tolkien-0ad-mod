@@ -7,9 +7,6 @@
   <Identity>
     <Civ>mordor</Civ>
     <SpecificName>Crude Stone Wall</SpecificName>
-    <Requirements>
-      <Techs datatype="tokens">phase_town</Techs>
-    </Requirements>
   </Identity>
   <Obstruction>
     <Static width="36.0" depth="5.0"/>

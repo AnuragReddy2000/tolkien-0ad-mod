@@ -33,9 +33,6 @@
     <SpecificName>Hammer of the Underworld</SpecificName>
     <Icon>units/mace/siege_ram.png</Icon>
     <Tooltip>Signature Phase III champion ram. Slow, beast-drawn, effective breacher — not a free breach. Weak if reached.</Tooltip>
-    <Requirements>
-      <Techs datatype="tokens">phase_city</Techs>
-    </Requirements>
   </Identity>
   <Promotion disable=""/>
   <Resistance>

@@ -22,9 +22,6 @@
     <SpecificName>Queen of Doriath</SpecificName>
     <Icon>units/brit/hero_boudicca.png</Icon>
     <Tooltip>Hero of Doriath. A Maia queen, not a warrior: she heals allies and her presence deepens the Girdle around her (enemies slowed and half-blinded). Keep her guarded.</Tooltip>
-    <Requirements>
-      <Techs datatype="tokens">phase_city</Techs>
-    </Requirements>
   </Identity>
   <Promotion disable="" />
   <VisualActor>

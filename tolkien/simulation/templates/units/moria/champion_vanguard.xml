@@ -30,9 +30,6 @@
     <SpecificName>Vanguard of the Deep Guard</SpecificName>
     <Icon>units/athen/champion_infantry.png</Icon>
     <Tooltip>Fortress elite: extreme hack/pierce, holds lines and breaks walls. Dies to siege, trampling, and focus fire.</Tooltip>
-    <Requirements>
-      <Techs datatype="tokens">phase_city</Techs>
-    </Requirements>
   </Identity>
   <Resistance>
     <Entity>

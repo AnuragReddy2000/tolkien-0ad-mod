@@ -31,9 +31,6 @@
     <SpecificName>King of Khazad-dûm</SpecificName>
     <Icon>units/pers/hero_darius.png</Icon>
     <Tooltip>Deep-guard commander: nearby Infantry +20% health while he stands. One hero per match.</Tooltip>
-    <Requirements>
-      <Techs datatype="tokens">phase_city</Techs>
-    </Requirements>
   </Identity>
   <Promotion disable="" />
   <Resistance>

@@ -41,9 +41,6 @@
     <SpecificName>The Dark Lord of Mordor</SpecificName>
     <Tooltip>Hero of Mordor. Massive crushing blows that break shield-walls — substantial, not auto-kill. Slow, and worth every spear thrown at him. His Morgul Dread slows nearby enemy attacks.</Tooltip>
     <Icon>units/mordor/hero_sauron.png</Icon>
-    <Requirements>
-      <Techs datatype="tokens">phase_city</Techs>
-    </Requirements>
   </Identity>
   <Resistance>
     <Entity>

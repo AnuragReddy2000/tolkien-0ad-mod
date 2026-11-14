@@ -37,9 +37,6 @@
     <SpecificName>Isildur, Son of Elendil</SpecificName>
     <Tooltip>Duelist. Finishing-strike bonus vs heroes (1.5x); nearby infantry +10% melee. Flat double-damage crit shelved — no engine crit path. One hero per match.</Tooltip>
     <Icon>units/rome/hero_maximus.png</Icon>
-    <Requirements>
-      <Techs datatype="tokens">phase_city</Techs>
-    </Requirements>
   </Identity>
   <Resistance>
     <Entity>

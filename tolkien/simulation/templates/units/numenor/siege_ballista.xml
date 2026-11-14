@@ -46,9 +46,6 @@
     <SpecificName>Engine of the King's Warworks</SpecificName>
     <Icon>units/rome/siege_ballista.png</Icon>
     <Tooltip>Long-range precision engine; greater range and velocity than standard bolt-shooters. Weak if reached.</Tooltip>
-    <Requirements>
-      <Techs datatype="tokens">phase_city</Techs>
-    </Requirements>
   </Identity>
   <Promotion disable=""/>
   <Resistance>

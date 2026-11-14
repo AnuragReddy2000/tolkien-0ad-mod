@@ -204,6 +204,38 @@ def card_troll(sc, cam, trkc):
     render_out(sc, "infantry_troll")
 
 
+def card_olog_hai(sc, cam, trkc):
+    setup_body = import_dae(M("art", "meshes", "skeletal", "tolkien", "troll.dae"))
+    arm = armature_of(setup_body)
+    mesh = mesh_of(setup_body)
+    apply_tex(mesh, M("art", "textures", "skins", "skeletal", "tolkien", "troll_body.png"),
+              "olog_hai_body_m")
+
+    helmet = mesh_of(import_dae(M("art", "meshes", "props", "new",
+                                  "rome_montefortino_olog_hai.dae")))
+    apply_tex(helmet, M("art", "textures", "skins", "skeletal", "tolkien",
+                        "olog_hai_steel.png"), "olog_hai_helmet_m")
+    parent_to_bone(helmet, arm, "head")
+
+    shoulder_path = M("art", "meshes", "props", "new", "olog_hai_steel_shoulder_guard.dae")
+    attachments = [mesh, helmet]
+    for bone in ("prop-armpad_L", "prop-armpad_R"):
+        shoulder = mesh_of(import_dae(shoulder_path))
+        apply_tex(shoulder, M("art", "textures", "skins", "skeletal", "tolkien",
+                              "olog_hai_steel.png"), "olog_hai_%s_m" % bone)
+        parent_to_bone(shoulder, arm, bone)
+        attachments.append(shoulder)
+
+    (x0, x1), (y0, y1), (z0, z1) = bounds_union(attachments)
+    frame_target(trkc, cam, (x0 + x1) / 2, (y0 + y1) / 2, z1 - 0.10 * (z1 - z0), 7.2)
+    sc.render.film_transparent = False
+    sc.view_settings.view_transform = "Standard"
+    background = sc.world.node_tree.nodes["Background"]
+    background.inputs["Color"].default_value = (0.72, 0.93, 1.0, 1.0)
+    background.inputs["Strength"].default_value = 1.0
+    render_out(sc, "champion_olog_hai")
+
+
 def card_crebain(sc, cam, trkc):
     src = S("art", "meshes", "skeletal", "crow.dae")
     tex = S("art", "textures", "skins", "skeletal", "animal_crow.png")
@@ -243,6 +275,7 @@ CARDS = {
     "hero_gothmog": card_gothmog,
     "hero_khamul": card_khamul,
     "infantry_troll": card_troll,
+    "champion_olog_hai": card_olog_hai,
     "scout_crebain": card_crebain,
 }
 

@@ -3,9 +3,6 @@
   <Identity>
     <Civ>numenor</Civ>
     <SpecificName>Númenórean Wall</SpecificName>
-    <Requirements>
-      <Techs datatype="tokens">phase_town</Techs>
-    </Requirements>
   </Identity>
   <VisualActor>
     <Actor>structures/athenians/wall_short.xml</Actor>

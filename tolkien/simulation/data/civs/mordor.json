@@ -84,7 +84,7 @@
 		{
 			"Name": "All-Seeing Eye",
 			"History": "From Barad-dûr the Eye of Sauron sweeps the lands, and none may hide long when its gaze turns upon them.",
-			"Description": "While Barad-dûr stands, the Eye searches enemy strongholds for about 40 seconds on an eight-minute cycle. Its arrival is announced globally; it does not reveal the whole map."
+			"Description": "While Barad-dûr stands, the Eye reveals the entire map for about 40 seconds on a four-minute cycle. Its arrival is announced globally."
 		},
 		{
 			"Name": "Hordes of Mordor",
@@ -100,7 +100,7 @@
 		{
 			"Name": "Barad-dûr",
 			"History": "The Dark Tower is Sauron's fortress and the seat of the Eye.",
-			"Description": "Mordor's wonder sends a searching gaze across enemy strongholds every eight minutes while it stands; it does not reveal the whole map."
+			"Description": "Mordor's wonder reveals the entire map for about 40 seconds every four minutes while it stands."
 		}
 	],
 	"StartEntities": [

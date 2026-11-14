@@ -32,9 +32,6 @@
     <SpecificName>Iron Ram of Khazad-dûm</SpecificName>
     <Icon>units/mace/siege_ram.png</Icon>
     <Tooltip>Compact chokepoint ram; clears gates and tight passages. No open-air catapult. Weak if unescorted.</Tooltip>
-    <Requirements>
-      <Techs datatype="tokens">phase_city</Techs>
-    </Requirements>
   </Identity>
   <Promotion disable=""/>
   <Resistance>

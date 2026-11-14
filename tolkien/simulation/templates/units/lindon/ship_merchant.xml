@@ -19,9 +19,6 @@
     <SpecificName>Grey Havens Trader</SpecificName>
     <Tooltip>Trade between docks. Garrison a Trader aboard for additional profit. Sturdier than ordinary merchantmen, but still no warship.</Tooltip>
     <Icon>units/hele/ship_merchant.png</Icon>
-    <Requirements>
-      <Techs datatype="tokens">phase_town</Techs>
-    </Requirements>
   </Identity>
   <VisualActor>
     <Actor>structures/hellenes/merchant.xml</Actor>

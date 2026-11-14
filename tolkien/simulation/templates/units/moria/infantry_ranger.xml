@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Entity parent="template_unit_infantry_ranged_archer">
+<Entity parent="template_unit_infantry_ranged_javelineer">
   <Builder>
     <Entities datatype="tokens">
       structures/{civ}/civil_centre
@@ -25,6 +25,7 @@
   </Builder>
   <Attack>
     <Ranged>
+      <AttackName>Axe</AttackName>
       <Damage>
         <Hack>10</Hack>
         <Pierce>4</Pierce>
@@ -56,7 +57,7 @@
     <SelectionGroupName>units/moria/infantry_ranger</SelectionGroupName>
     <GenericName>Mountain Ranger</GenericName>
     <SpecificName>Khazad-dûm Outrunner</SpecificName>
-    <Icon>units/pers/infantry_archer.png</Icon>
+    <Icon>units/pers/infantry_javelinist.png</Icon>
     <Tooltip>High-vision scout. Throwing axes drop fleeing game fast.</Tooltip>
   </Identity>
   <Promotion>

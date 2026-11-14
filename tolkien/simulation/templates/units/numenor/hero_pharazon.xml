@@ -31,9 +31,6 @@
     <SpecificName>Ar-Pharazôn the Golden</SpecificName>
     <Tooltip>Warships +15% attack and +10% health while he lives. Númenórean land units cost +10% Metal and maximum population increases by 10% while he lives (multiplicative with other cap bonuses; no land-training slowdown). One hero per match.</Tooltip>
     <Icon>units/athen/hero_themistocles.png</Icon>
-    <Requirements>
-      <Techs datatype="tokens">phase_city</Techs>
-    </Requirements>
   </Identity>
   <Resistance>
     <Entity>

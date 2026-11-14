@@ -7,10 +7,11 @@
     <Icon>emblems/emblem_carthaginians.png</Icon>
   </Identity>
   <!-- Scout caps (merge additively with vanilla template_player limits):
-       one Crebain Swarm alive at a time. -->
+       one Crebain Swarm alive at a time; one wonder (Barad-dûr) per player. -->
   <EntityLimits>
     <Limits>
       <CrebainSwarm>1</CrebainSwarm>
+      <BaradDur>1</BaradDur>
     </Limits>
   </EntityLimits>
 </Entity>

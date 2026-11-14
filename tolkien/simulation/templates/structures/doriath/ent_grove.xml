@@ -25,9 +25,6 @@
     <SpecificName>Grove of the Shepherds</SpecificName>
     <Icon>structures/doriath/ent_grove.png</Icon>
     <Tooltip>A living moot of the great Shepherds. Trains Ent-allies — Doriath's answer to walls, needing neither engine nor forge.</Tooltip>
-    <Requirements>
-      <Techs datatype="tokens">phase_city</Techs>
-    </Requirements>
   </Identity>
   <Obstruction>
     <Static width="31.8" depth="31.8"/>

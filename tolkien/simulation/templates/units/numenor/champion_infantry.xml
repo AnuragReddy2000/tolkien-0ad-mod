@@ -26,9 +26,6 @@
     <GenericName>Númenórean Champion</GenericName>
     <SpecificName>Champion of the King's House</SpecificName>
     <Icon>units/athen/champion_infantry.png</Icon>
-    <Requirements>
-      <Techs datatype="tokens">phase_city</Techs>
-    </Requirements>
   </Identity>
   <Resistance>
     <Entity>

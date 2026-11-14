@@ -11,12 +11,20 @@
     <SpecificName>Armenelos the Golden</SpecificName>
     <Icon>structures/wonder.png</Icon>
     <Tooltip>Champions +10% health while it stands, with a small defensive aura near allied civic cores. Raze it to end the blessing.</Tooltip>
-    <Requirements>
-      <Techs datatype="tokens">phase_city</Techs>
-    </Requirements>
   </Identity>
+  <Footprint>
+    <Square width="38.0" depth="46.0"/>
+    <Height>12.0</Height>
+  </Footprint>
+  <Obstruction>
+    <Static width="36.0" depth="44.0"/>
+  </Obstruction>
   <VisualActor>
-    <!-- TODO: proper Armenelos model; reuses a marble sanctuary for the slice. -->
-    <Actor>structures/hellenes/temple.xml</Actor>
+    <!-- TODO: proper Armenelos model; reuses the Roman Capitoline (a grand
+         marble temple on a podium) for the slice. Footprint/obstruction and
+         FoundationActor match the vanilla rome wonder so the model sits
+         correctly instead of on the default stonehenge foundation. -->
+    <Actor>structures/romans/capitoline.xml</Actor>
+    <FoundationActor>structures/fndn_8x8.xml</FoundationActor>
   </VisualActor>
 </Entity>

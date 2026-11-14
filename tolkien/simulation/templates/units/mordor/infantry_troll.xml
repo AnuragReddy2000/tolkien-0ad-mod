@@ -28,9 +28,9 @@
   <StatusBars>
     <HeightOffset>7.5</HeightOffset>
   </StatusBars>
-  <Attack>
+<Attack>
     <Melee>
-      <AttackName>Maul</AttackName>
+      <AttackName>Giant Club</AttackName>
       <Damage>
         <Hack>20</Hack>
         <Crush>18</Crush>
@@ -39,27 +39,7 @@
       <RepeatTime>2200</RepeatTime>
       <PreferredClasses datatype="tokens">Unit+!Ship</PreferredClasses>
     </Melee>
-    <!-- Boulder-throw: the troll's ranged artillery mode. The engine picks
-         stanzas by range, so it lobs boulders at distance and clubs up close. -->
-    <Ranged>
-      <AttackName>Hurl Boulder</AttackName>
-      <Damage>
-        <Crush>18</Crush>
-      </Damage>
-      <MaxRange>65</MaxRange>
-      <MinRange>12</MinRange>
-      <RepeatTime>3500</RepeatTime>
-      <Splash>
-        <Shape>Circular</Shape>
-        <Range>2</Range>
-        <FriendlyFire>false</FriendlyFire>
-        <Damage>
-          <Crush>9</Crush>
-        </Damage>
-      </Splash>
-      <PreferredClasses datatype="tokens">Unit Structure+!Ship</PreferredClasses>
-    </Ranged>
-</Attack>
+  </Attack>
   <!-- Beast of burden and siege support: bred, not armoured. Cheap in metal,
        paid in food and wood; the Olog-hai is the metal-and-dread champion. -->
   <Cost>
@@ -81,7 +61,7 @@
     <GenericName>Mountain Troll</GenericName>
     <SpecificName>Troll of Ered Lithui</SpecificName>
     <Icon>units/mordor/infantry_troll.png</Icon>
-    <Tooltip>Dangerous, not invincible. Hurls boulders at range, mauls up close. Large target; vulnerable to siege and focus fire.</Tooltip>
+    <Tooltip>Dangerous, not invincible. Smashes units with a giant club. Large target; vulnerable to siege and focus fire.</Tooltip>
     <Requirements>
       <Techs datatype="tokens">phase_city</Techs>
     </Requirements>

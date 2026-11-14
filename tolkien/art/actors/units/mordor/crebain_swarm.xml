@@ -14,6 +14,10 @@
     <variant name="Murder of Crows" frequency="1">
       <animations>
         <animation file="others/crebain_swarm_idle.dae" name="Idle" speed="100"/>
+        <!-- Frozen-formation loop: without Walk/Run the engine falls back to
+             the wheeling idle, so the flock circled while moving. -->
+        <animation file="others/crebain_swarm_fly.dae" name="Walk" speed="100"/>
+        <animation file="others/crebain_swarm_fly.dae" name="Run" speed="100"/>
       </animations>
       <mesh>skeletal/tolkien/crebain_swarm_carrier.dae</mesh>
       <textures>

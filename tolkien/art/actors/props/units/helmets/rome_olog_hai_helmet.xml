@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="1" name="Olog-hai Montefortino">
+      <mesh>props/new/rome_montefortino_olog_hai.dae</mesh>
+      <textures>
+        <texture file="skeletal/tolkien/olog_hai_steel.png" name="baseTex"/>
+        <texture file="props/helmet/celt_montefortino_03_norm.png" name="normTex"/>
+        <texture file="props/helmet/celt_montefortino_03_spec.png" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <material>basic_trans_parallax_spec.xml</material>
+</actor>

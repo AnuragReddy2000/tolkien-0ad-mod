@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<actor version="1">
+  <castshadow/>
+  <group>
+    <variant frequency="1" name="Olog-hai">
+      <mesh>skeletal/tolkien/troll.dae</mesh>
+      <props>
+        <prop actor="props/units/weapons/troll_club.xml" attachpoint="weapon_R"/>
+        <prop actor="props/units/helmets/rome_olog_hai_helmet.xml" attachpoint="head"/>
+        <prop actor="props/units/armor/olog_hai_shoulder_guard.xml" attachpoint="armpad_L"/>
+        <prop actor="props/units/armor/olog_hai_shoulder_guard.xml" attachpoint="armpad_R"/>
+      </props>
+      <textures>
+        <texture file="skeletal/tolkien/troll_body.png" name="baseTex"/>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <group>
+    <variant file="biped/troll_relax.xml"/>
+    <variant file="biped/troll_capture.xml"/>
+    <variant file="biped/build.xml"/>
+    <variant file="biped/build_farm.xml"/>
+    <variant file="biped/attack_slaughter.xml"/>
+    <variant file="biped/death_infantry.xml"/>
+  </group>
+  <group>
+    <variant>
+      <textures>
+        <texture file="default_norm.png" name="normTex"/>
+        <texture file="null_black.dds" name="specTex"/>
+      </textures>
+    </variant>
+  </group>
+  <material>player_trans_norm_spec.xml</material>
+</actor>

@@ -31,9 +31,6 @@
     <SpecificName>Breaker of the Deep Holds</SpecificName>
     <Icon>units/germ/hero_boiorix.png</Icon>
     <Tooltip>Fortress commander: nearby Infantry hit harder, and crush harder, while he stands. One hero per match.</Tooltip>
-    <Requirements>
-      <Techs datatype="tokens">phase_city</Techs>
-    </Requirements>
   </Identity>
   <Promotion disable="" />
   <Resistance>

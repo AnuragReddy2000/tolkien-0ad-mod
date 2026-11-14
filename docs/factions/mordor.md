@@ -37,15 +37,13 @@ like vanilla Han / Mauryas / Persians. The horde fields more bodies,
 not better bodies — Orc quality stays low by design.
 
 ### All-Seeing Eye
-The Eye is a powerful information tool on a long cycle. The current
-implementation searches selected enemy locations; it does not reveal the
-entire map.
-
-Finalized search-only: ~30–45s rotating regional search via short-lived seer entities on a fixed waypoint schedule (reveals units/structures/concealed in each visited region), ~8-min cooldown, global audio/visual warning ("The Eye Opens"), Barad-dûr must stand. Waypoints prioritize enemy heroes, fortresses, civic centres, and wonders — the Eye is drawn to strength. No global map reveal: Sauron's attention is finite (the lore reason the Ring could slip through), and the engine has no shroud-reveal API. Earlier hybrid (5s global + search) and timed-global fallbacks shelved.
+While Barad-dûr stands, the Eye reveals the entire map for about 40 seconds
+every four minutes and announces its arrival globally. Its seer has no visible,
+targetable, or obstructing presence.
 
 ### Siege (per `siege_recommendations.md`)
 Industrial + biomechanical mix — slave labor, dark smithing, and war-beasts (engines of Minas Tirith).
-Finalized: standard heavy catapults + Grond as signature Phase III champion ram + dual-mode Mountain Trolls (see Units). No elegant precision role — overwhelming attrition instead.
+Finalized: standard heavy catapults + Grond as signature Phase III champion ram + club-wielding Mountain Trolls (see Units). No elegant precision role — overwhelming attrition instead.
 
 ## Strengths
 
@@ -70,7 +68,7 @@ Finalized tree (kept): Phase I — CC, Slave Quarters, Orc Cookhouse, Field, Cru
 
 - Snaga workers; Orcs; Orc archers; hired Variag horse-archers; heavy siege and troll-like support; dark elite infantry.
 
-Finalized: Orc Warrior (baseline, cheap/fast, loses 1v1), Orc Archer, Variag Rider of Khand (hired citizen-cavalry archer, the only cavalry), Siege Catapult (standard heavy, massed slave-crewed), Grond Ram (unique Phase III Champion — slow-moving, beast-drawn, effective not free breach), Champion Uruk-hai Vanguard (stronger Orc, not answer-all), Olog-hai (champion troll with Morgul Dread), Mountain Troll (dynamic organic siege — switches boulder-throw ranged artillery / clubbing melee structural damage; metal-cheap bred beast from the Breeding Pits, weaker than the Olog-hai; dangerous, not invincible).
+Finalized: Orc Warrior (baseline, cheap/fast, loses 1v1), Orc Archer, Variag Rider of Khand (hired citizen-cavalry archer, the only cavalry), Siege Catapult (standard heavy, massed slave-crewed), Grond Ram (unique Phase III Champion — slow-moving, beast-drawn, effective not free breach), Champion Uruk-hai Vanguard (stronger Orc, not answer-all), Olog-hai (champion troll with Morgul Dread), Mountain Troll (organic siege brute — pure-melee Giant Club damage against units and structures; metal-cheap bred beast from the Breeding Pits, weaker than the Olog-hai; dangerous, not invincible).
 
 ## Heroes
 
@@ -87,7 +85,10 @@ isolated targets are intentionally excluded.
 
 Barad-dûr remains a major late-game information and battlefield control tool. The effect should be strong and noticeable but not permanent map control.
 
-Implemented (slice): search-only Eye — a single seer entity hops between enemy strongholds (heroes, wonders, fortresses, civic centres first) on a fixed schedule, ~40s per search, ~8-min auto-cast cycle with a global warning; slaying the seer ends that gaze early. Barad-dûr art is a stand-in: Ptolemaic lighthouse mesh with fire props, re-skinned to the dark Kush stone texture (proper model deferred).
+Implemented (slice): the Eye reveals the entire map for ~40s on a ~4-min
+auto-cast cycle with a global warning. Barad-dûr art is a stand-in:
+Ptolemaic lighthouse mesh with fire props, re-skinned to the dark Kush stone
+texture (proper model deferred).
 
 ## Counterplay
 

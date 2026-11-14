@@ -1,9 +1,9 @@
 # Unit balance specification
 
-**Version:** 1.3
-**Baseline date:** 2026-10-27
+**Version:** 1.4
+**Baseline date:** 2026-11-01
 **Engine target:** 0 A.D. 0.28
-**Status:** Working v1.3 implementation baseline; effective-stat inventory and in-game validation remain open.
+**Status:** Working v1.4 implementation baseline; effective-stat inventory and in-game validation remain open.
 
 This is the canonical balance reference for the five implemented factions:
 Doriath, Lindon, Mordor, Moria, and Númenor. The XML templates are the
@@ -44,6 +44,13 @@ and role targets here when implementation begins.
   by movement, damage, or replacing the attack order before launch.
   Implemented with a Ranger-specific component and a narrowly scoped
   `Attack.PerformAttack` hook; in-game validation remains pending.
+- v1.4 (2026-11-01) Mordor troll melee conversion: Mountain Troll and
+  Olog-hai are now pure melee club units ("Giant Club"); the boulder-throwing
+  ranged stanza was removed from both templates. Troll 20 Hack + 18 Crush /
+  2200ms, Olog-hai 24 Hack + 24 Crush / 2000ms, both range 4. A club prop
+  (`props/units/weapons/troll_club.xml`) is attached at `weapon_R`, and the
+  troll mesh now emits the `weapon_R` prop point. XML, CSV, and faction docs
+  reconciled; in-game playtest pending.
 
 Future changes should increment this document's version and record the
 reason, affected templates, and verification status in its short history.
@@ -188,8 +195,8 @@ the continuation plan.
 | Orc Archer `infantry_archer` | Archer / bow | 60 | 6 Pierce / 1250ms | 55 | 1/1/10 | 35/15/0/5 | 10 | |
 | Variag Rider `cavalry_variag_rider` | Light cavalry / bow (hired) | 110 | 7 Pierce / 1200ms | 50 | 1/2/15 | 90/50/0/10 | 15 | Mordor's only cavalry; CC-trained citizen-cavalry, no stable |
 | Black Uruk `champion_uruk` | Champion / sword | 180 | 12 Hack / 750ms | — | 5/5/15 | 70/30/0/60 | 24 | |
-| Olog-hai `champion_olog_hai` | Champion troll / boulder and melee | 500 | 22 Crush / 3200ms ranged; 24 Hack + 24 Crush / 2000ms melee | 70 ranged | 8/8/20 | 200/60/0/80 | 30 | Morgul Dread aura slows enemy attack; ranged splash also applies |
-| Mountain Troll `infantry_troll` | Siege support / boulder and melee | 360 | 18 Crush / 3500ms ranged; 20 Hack + 18 Crush / 2200ms melee | 65 ranged | 6/4/15 | 160/80/0/10 | 20 | Breeding Pits; metal-cheap bred beast; ranged splash also applies |
+| Olog-hai `champion_olog_hai` | Champion troll / Giant Club | 500 | 24 Hack + 24 Crush / 2000ms | 4 | 8/8/20 | 200/60/0/80 | 30 | Morgul Dread aura slows enemy attack |
+| Mountain Troll `infantry_troll` | Siege support / Giant Club | 360 | 20 Hack + 18 Crush / 2200ms | 4 | 6/4/15 | 160/80/0/10 | 20 | Breeding Pits; metal-cheap bred beast |
 | Crebain `scout_crebain` | Flying scout | 120 | No normal attack | — | 30/0/30 | 30/20/0/0 | 10 | Concealed-unit detection |
 | Sauron `hero_sauron` | Hero / crush | 1500 | 26 Hack + 30 Crush / 2200ms | — | 15/15/30 | 400/0/0/600 | 60 | Boss exception; strong Morgul Dread aura |
 | Gothmog `hero_gothmog` | Hero / melee | 1000 | 26 Hack / 750ms | — | 12/12/25 | 250/0/0/250 | 50 | Fury + strong Morgul Dread auras |

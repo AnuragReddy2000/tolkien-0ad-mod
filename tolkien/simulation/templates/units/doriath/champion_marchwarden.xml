@@ -31,9 +31,6 @@
     <SpecificName>March-warden of Doriath</SpecificName>
     <Icon>units/athen/champion_ranged.png</Icon>
     <Tooltip>Fortress stealth-bow champion. Conceals in forests while stationary and moves +10% faster there; nearby enemies suffer reduced vision.</Tooltip>
-    <Requirements>
-      <Techs datatype="tokens">phase_city</Techs>
-    </Requirements>
   </Identity>
   <Promotion disable="" />
   <Resistance>

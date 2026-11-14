@@ -31,9 +31,6 @@
     <SpecificName>Lieutenant of Morgul</SpecificName>
     <Tooltip>Hero of Mordor. His Fury drives nearby Orcs to strike faster; his Morgul Dread slows nearby enemy attacks. Kill him to take the speed out of the horde.</Tooltip>
     <Icon>units/mordor/hero_gothmog.png</Icon>
-    <Requirements>
-      <Techs datatype="tokens">phase_city</Techs>
-    </Requirements>
   </Identity>
   <Resistance>
     <Entity>

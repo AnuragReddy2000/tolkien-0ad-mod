@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <actor version="1">
   <castshadow/>
-  <!-- ENT GROVE — "Grove of the Shepherds". Compact tree-grove heart only:
-       the Stonehenge ring mesh and its ground/roof/turf props were dropped
-       so the grove matches its shrunken footprint. Props are verified
-       vanilla paths from public/art/actors/structures/persians/.
+  <!-- ENT GROVE — "Grove of the Shepherds". Compact tree-grove heart and
+       visible garden pavilion; the oversized Stonehenge ring and its
+       ground/roof/turf props were dropped to fit the smaller footprint.
+       Props are verified vanilla paths from public/art/actors/structures/persians/.
         NOTE: all "root" props share the building origin — the beeches/bushes
         deliberately form one dense thicket at the grove's heart (a single
         attachpoint cannot ring them). Ground-anchored, nothing hovers. -->
   <group>
     <variant frequency="1" name="Ent Grove">
+      <mesh>structural/pers_gardens_struct.dae</mesh>
       <props>
         <!-- Grove heart: old beeches + flowering apple + undergrowth (verified vanilla props). -->
         <prop actor="props/structures/persians/gardens_tree_euro_beech_a_aut.xml" attachpoint="root"/>
@@ -18,6 +19,12 @@
         <prop actor="props/structures/persians/gardens_bush_lush_a.xml" attachpoint="root"/>
         <prop actor="props/structures/persians/gardens_struct_nature.xml" attachpoint="root"/>
       </props>
+      <textures>
+        <texture file="structural/pers_struct.png" name="baseTex"/>
+        <texture file="structural/pers_struct_norm.png" name="normTex"/>
+        <texture file="structural/pers_struct_spec.png" name="specTex"/>
+        <texture file="structural/ao/pers_gardens_ao.png" name="aoTex"/>
+      </textures>
     </variant>
   </group>
   <group>

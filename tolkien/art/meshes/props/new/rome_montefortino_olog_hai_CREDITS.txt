@@ -1,0 +1,13 @@
+Derived from the 0 A.D. public asset:
+  art/meshes/props/helmet/rome_montefortino_a.dae
+  Author: Daniel Morgado
+  Copyright (C) 2009 Wildfire Games
+  License: CC BY-SA 3.0
+  Source: https://github.com/0ad/0ad
+
+Modification: uniformly scaled 2.4x, shifted down 0.65 units, and moved
+forward 0.65 units to fit the Olog-hai head.
+The original bronze base texture was replaced with a custom steel-colored
+texture; the original normal and specular maps are retained.
+
+The Olog-hai shoulder guards are original geometry created for this mod.

@@ -13,9 +13,6 @@
     <SpecificName>War-ship of the King's Fleet</SpecificName>
     <Tooltip>Counters: 3x vs Ships.</Tooltip>
     <Icon>units/hele/ship_arrow.png</Icon>
-    <Requirements>
-      <Techs datatype="tokens">phase_town</Techs>
-    </Requirements>
   </Identity>
   <VisualActor>
     <Actor>structures/athenians/trireme.xml</Actor>

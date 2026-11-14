@@ -3,9 +3,6 @@
   <Identity>
     <Civ>lindon</Civ>
     <SpecificName>Haven Tower</SpecificName>
-    <Requirements>
-      <Techs datatype="tokens">phase_town</Techs>
-    </Requirements>
   </Identity>
   <VisualActor>
     <Actor>structures/seleucids/wall_tower.xml</Actor>

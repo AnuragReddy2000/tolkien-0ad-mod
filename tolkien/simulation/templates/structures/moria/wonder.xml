@@ -7,9 +7,6 @@
     <Classes datatype="tokens">CivSpecific ConquestCritical Wonder</Classes>
     <Icon>structures/wonder.png</Icon>
     <Tooltip>Deep infrastructure: while it stands, every Moria structure gains +50% health and is far slower to capture. Raze it to break the Vaults.</Tooltip>
-    <Requirements>
-      <Techs datatype="tokens">phase_city</Techs>
-    </Requirements>
   </Identity>
   <Footprint>
     <Square width="29.0" depth="59.0"/>

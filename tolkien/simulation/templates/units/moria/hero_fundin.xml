@@ -30,9 +30,6 @@
     <SpecificName>Delver of the Deep Lodes</SpecificName>
     <Icon>units/rome/hero_maximus.png</Icon>
     <Tooltip>Heroic defender of the works: nearby stone and metal gathering runs faster while he stands. One hero per match.</Tooltip>
-    <Requirements>
-      <Techs datatype="tokens">phase_city</Techs>
-    </Requirements>
   </Identity>
   <Promotion disable="" />
   <Resistance>

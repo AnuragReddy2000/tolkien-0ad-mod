@@ -60,6 +60,7 @@ DEFAULT_TARGET_TRIS = 5500
 TROLL_SCALE = 1.8    # troll height = human ref height * this (~6.9 game units)
 WIDEN_ARMS = 1.45    # edit-bone X multiplier for shoulder/arm/forearm/hand
 WIDEN_LEGS = 1.12    # edit-bone X multiplier for thigh/leg/foot (1.25 pinched the waist)
+SHOULDER_PIVOT_X = 0.65  # keep shoulder rotations at the troll's outer torso
 
 # Only these bones may deform the mesh (stock Biped deform set).
 # Everything else (prop-*/prop_* attachpoints, IK targets, pole targets,
@@ -265,6 +266,10 @@ def widen_bones(arm):
         if b.name in ARM_BONES:
             b.head.x *= WIDEN_ARMS
             b.tail.x *= WIDEN_ARMS
+            if b.name == "shoulder_L":
+                b.head.x = SHOULDER_PIVOT_X
+            elif b.name == "shoulder_R":
+                b.head.x = -SHOULDER_PIVOT_X
             n += 1
         elif b.name in LEG_BONES:
             b.head.x *= WIDEN_LEGS
@@ -272,6 +277,31 @@ def widen_bones(arm):
             n += 1
     bpy.ops.object.mode_set(mode="OBJECT")
     log(f"widened {n} arm/leg bones (arms x{WIDEN_ARMS}, legs x{WIDEN_LEGS})")
+
+
+def align_weapon_socket(arm):
+    bpy.ops.object.select_all(action="DESELECT")
+    arm.select_set(True)
+    bpy.context.view_layer.objects.active = arm
+    bpy.ops.object.mode_set(mode="EDIT")
+    bones = arm.data.edit_bones
+    hand = bones.get("hand_R")
+    weapon = bones.get("weapon_R")
+    if hand is None or weapon is None:
+        raise SystemExit("Biped armature is missing hand_R or weapon_R")
+
+    weapon_offset = weapon.tail - weapon.head
+    weapon.head = (hand.head + hand.tail) * 0.5
+    weapon.tail = weapon.head + weapon_offset
+
+    prop = bones.get("prop-weapon_R")
+    if prop is not None:
+        prop_offset = prop.tail - prop.head
+        prop.head = weapon.head.copy()
+        prop.tail = prop.head + prop_offset
+
+    bpy.ops.object.mode_set(mode="OBJECT")
+    log("centered weapon_R socket in hand_R grip")
 
 
 def skin_and_export(troll, arm):
@@ -390,10 +420,10 @@ def _key_q(pb, axis, angle, frame):
 
 
 def author_idle(troll, arm):
-    """Tall breathing idle in the source A-pose (NOT the stock human crouch).
+    """Tall, relaxed breathing idle with the arms lowered from the source A-pose.
 
-    Quaternion keys (shared mode with retargets). Amplitudes tiny (~2 deg);
-    the win is the BASE pose itself - tall rest instead of relax-crouch.
+    Quaternion keys (shared mode with retargets); only the breathing sway is
+    small, while the shoulders hold the club-ready pose.
     """
     sc = bpy.context.scene
     sc.frame_start, sc.frame_end = 1, 32
@@ -416,11 +446,11 @@ def author_idle(troll, arm):
         for f, v in zip(IDLE_FRAMES, [0.0, 0.035, 0.0]):
             _key_q(pose.bones["chest"], 0, v, f)
     if "shoulder_L" in pose.bones:
-        for f, v in zip(IDLE_FRAMES, [0.0, 0.05, 0.0]):
-            _key_q(pose.bones["shoulder_L"], 1, v, f)
+        for f, v in zip(IDLE_FRAMES, [0.4, 0.45, 0.4]):
+            _key_q(pose.bones["shoulder_L"], 2, v, f)
     if "shoulder_R" in pose.bones:
-        for f, v in zip(IDLE_FRAMES, [0.0, -0.05, 0.0]):
-            _key_q(pose.bones["shoulder_R"], 1, v, f)
+        for f, v in zip(IDLE_FRAMES, [-0.4, -0.45, -0.4]):
+            _key_q(pose.bones["shoulder_R"], 2, v, f)
     if "head" in pose.bones:
         for f, v in zip(IDLE_FRAMES, [0.0, -0.025, 0.0]):
             _key_q(pose.bones["head"], 0, v, f)
@@ -600,6 +630,7 @@ def main():
     place_and_scale(troll, arm, ref_h, scale)
     restrict_deform_bones(arm)
     widen_bones(arm)
+    align_weapon_socket(arm)
     skin_and_export(troll, arm)
     author_idle(troll, arm)
     export_idle(troll, arm)

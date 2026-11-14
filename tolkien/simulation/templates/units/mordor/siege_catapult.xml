@@ -42,9 +42,6 @@
     <SpecificName>Engine of the Iron-works</SpecificName>
     <Icon>units/hele/siege_lithobolos.png</Icon>
     <Tooltip>Area siege; weak if reached. Needs spotters at full range.</Tooltip>
-    <Requirements>
-      <Techs datatype="tokens">phase_city</Techs>
-    </Requirements>
   </Identity>
   <Promotion disable=""/>
   <Resistance>

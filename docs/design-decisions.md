@@ -13,7 +13,7 @@ This file records important decisions that should not be lost when the faction d
 - Corsair Plunder is distinct from ordinary loot because it targets profitable units and buildings and awards only a fraction of value.
 - Mordor’s Blighted Desolation is a miasma that reduces enemy gathering efficiency, not a farm-destruction mechanic.
 - Mordor has Crebain for reconnaissance. Mordor fields no Wargs or Warg Riders (lore): its only cavalry are hired Variag horse-archers of Khand, trained at the Civic Centre.
-- Mordor uses a search-only All-Seeing Eye: a rotating regional search on a long cooldown, with no global map reveal. Sauron's attention is finite (lore), and the engine has no shroud-reveal script API (global reveal would also risk vision-range perf costs).
+- Mordor's All-Seeing Eye reveals the entire map for about 40 seconds every four minutes while Barad-dûr stands. A map-wide Vision range provides the reveal without a shroud-reveal script API; the temporary, invisible seer has no combat or pathing presence.
 - Khamûl replaces the Mouth of Sauron in the standard Mordor hero roster.
 - Saruman is reserved for Isengard, an alliance, or a scenario.
 - Angmar’s Barrow Plague converts only eligible enemy military deaths; own units do not convert.

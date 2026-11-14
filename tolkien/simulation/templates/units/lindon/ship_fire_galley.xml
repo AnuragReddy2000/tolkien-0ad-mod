@@ -20,9 +20,6 @@
     <SpecificName>Fireship of the Havens</SpecificName>
     <Tooltip>Fast coastal fireship. Strong against ships and coastal structures; fragile if caught. No ignition upgrade in the slice.</Tooltip>
     <Icon>units/iber/ship_fire.png</Icon>
-    <Requirements>
-      <Techs datatype="tokens">phase_town</Techs>
-    </Requirements>
   </Identity>
   <!-- Ignition upgrade disabled for the slice: no lindon fire-fire entity yet. -->
   <Upgrade disable=""/>

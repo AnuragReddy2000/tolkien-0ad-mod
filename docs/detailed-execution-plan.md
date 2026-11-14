@@ -227,7 +227,7 @@ Start with forest camouflage on stationary units. Add Girdle of Melian as a loca
 
 #### Mordor
 
-Slice implemented: Snaga workers (only gatherers; military gather-disabled), Orc Warrior/Spearman/Archer, Variag Rider (hired citizen-cavalry archer at the CC — no stable, no Wargs), Crebain (one fast, non-attacking flying scout flock; standard vision does not reveal Doriath camouflage), Black Uruk and Olog-hai champions (Morgul Dread aura), hero trio Sauron/Gothmog (Fury)/Khamûl (Hunt) at the Fortress, Grond champion ram + catapult at the War Foundry, dual-mode Mountain Troll, Snaga Caravan trader, Orc Watch Post (outpost) + Crude Lookout (sentry), full structure set plus Barad-dûr wonder (explicit Wonder classes, City-phase, single-build; lighthouse stand-in art). Blighted Desolation v2 is territory-wide: a scripted component on CC/Black Fortress/Watch-crag/Barad-dûr penalizes enemy gather speed across all Mordor territory plus spillover, non-stacking, Mordor-immune, with a visible status icon. All-Seeing Eye implemented search-only (auto-cast waypoint seers) but not yet live-fired — needs a City-phase playtest.
+Slice implemented: Snaga workers (only gatherers; military gather-disabled), Orc Warrior/Spearman/Archer, Variag Rider (hired citizen-cavalry archer at the CC — no stable, no Wargs), Crebain (one fast, non-attacking flying scout flock; standard vision does not reveal Doriath camouflage), Black Uruk and Olog-hai champions (Morgul Dread aura), hero trio Sauron/Gothmog (Fury)/Khamûl (Hunt) at the Fortress, Grond champion ram + catapult at the War Foundry, pure-melee club-wielding Mountain Troll, Snaga Caravan trader, Orc Watch Post (outpost) + Crude Lookout (sentry), full structure set plus Barad-dûr wonder (explicit Wonder classes, City-phase, single-build; lighthouse stand-in art). Blighted Desolation v2 is territory-wide: a scripted component on CC/Black Fortress/Watch-crag/Barad-dûr penalizes enemy gather speed across all Mordor territory plus spillover, non-stacking, Mordor-immune, with a visible status icon. The All-Seeing Eye now reveals the entire map for a limited time on an auto-cast cycle.
 
 #### Moria
 
@@ -266,14 +266,10 @@ Each prototype must have a minimal test map, debug output, fallback, and accepta
 
 ### Mordor All-Seeing Eye
 
-Search-only (no global map reveal — decided: Sauron's attention is finite per lore, and the engine exposes no shroud-reveal script API):
-
-1. Approximately 30–45 seconds of regional search via short-lived seer entities spawned/destroyed on a fixed waypoint schedule (no movement code, no pathing or water issues).
-2. Waypoints prioritize enemy heroes, fortresses, civic centres, and wonders, computed with a fixed priority sort at cast time (deterministic, no RNG needed).
-3. Long cooldown around 8 minutes, global warning for all players, Barad-dûr must remain standing (gating re-checked; handles destroy/rebuild).
-4. Auto-cast cycle (no command-button GUI work in v1); manual trigger deferred until the auto-cast version proves fun.
-
-Fallbacks, in order: sweep-only with fewer waypoints → visible low-HP search seers (shoot-the-spies counterplay) → optional dread aura (enemy soldiers under the gaze fight slightly worse) and Crebain-vision synergy while the Eye is active.
+The Eye uses a short-lived, invisible, non-interactive seer with map-wide
+vision for approximately 40 seconds, then repeats on a four-minute cycle
+while Barad-dûr stands. It auto-casts and announces each reveal globally;
+capture, destruction, or defeat ends the effect.
 
 ### Moria tunnels
 
@@ -494,7 +490,7 @@ The first public vertical slice is complete only when:
 
 ## 18. Known risks and fallback decisions
 
-- The Eye of Sauron is search-only by decision (no global reveal). Implement it as a fixed waypoint schedule of short-lived seer entities; if scheduling proves unreliable, reduce waypoint count before touching anything else.
+- The Eye of Sauron uses a map-wide vision radius on a short-lived, non-interactive seer; keep the radius large enough to cover the full supported map size.
 - If Mûmakil howdah fire while moving is unreliable, use static firing or ordinary transport behavior.
 - If tunnel traversal requires engine changes, begin with linked transport points or a temporary movement prototype.
 - If territory-based worker penalties are too expensive to calculate, use aura regions around major structures as a controlled approximation.

@@ -7,9 +7,6 @@
   <Identity>
     <Civ>mordor</Civ>
     <SpecificName>Crag Tower</SpecificName>
-    <Requirements>
-      <Techs datatype="tokens">phase_town</Techs>
-    </Requirements>
   </Identity>
   <Obstruction>
     <Static width="7" depth="7"/>

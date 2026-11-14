@@ -103,8 +103,6 @@
     <Capacities>
       <food>10</food>
       <wood>10</wood>
-      <stone>0</stone>
-      <metal>0</metal>
     </Capacities>
   </ResourceGatherer>
   <Sound>

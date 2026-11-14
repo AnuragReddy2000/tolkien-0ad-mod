@@ -9,9 +9,6 @@
     <SpecificName>The Haven Keep</SpecificName>
     <Icon>structures/wonder.png</Icon>
     <Tooltip>Grace of the West: while the Arches stand, 15% of each fallen Lindon unit's cost returns to your treasury. Heroes, structures, and unfinished works grant nothing. Raze it to end the grace.</Tooltip>
-    <Requirements>
-      <Techs datatype="tokens">phase_city</Techs>
-    </Requirements>
   </Identity>
   <Vision>
     <Range>60</Range>

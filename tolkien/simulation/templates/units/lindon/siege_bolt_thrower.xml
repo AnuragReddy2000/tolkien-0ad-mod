@@ -46,9 +46,6 @@
     <SpecificName>Engine of the Havens</SpecificName>
     <Icon>units/hele/siege_oxybeles.png</Icon>
     <Tooltip>Precise counter-siege engine; snipes high-value targets. Weak if reached. No wall-breaker.</Tooltip>
-    <Requirements>
-      <Techs datatype="tokens">phase_city</Techs>
-    </Requirements>
   </Identity>
   <Promotion disable=""/>
   <Resistance>

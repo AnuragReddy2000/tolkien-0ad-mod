@@ -27,9 +27,6 @@
     <SpecificName>Guard of the King's Tower</SpecificName>
     <Tooltip>Slow, unbreakable anchor of the Númenórean line. Expensive to replace.</Tooltip>
     <Icon>units/athen/champion_infantry.png</Icon>
-    <Requirements>
-      <Techs datatype="tokens">phase_city</Techs>
-    </Requirements>
   </Identity>
   <Resistance>
     <Entity>

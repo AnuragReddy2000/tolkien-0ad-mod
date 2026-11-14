@@ -345,6 +345,9 @@ Visibility.prototype.OnUnitAIOrderDataChanged = function(msg)
 			Engine.QueryInterface(target, IID_Ownership) :
 			null;
 		const targetOwner = cmpTargetOwnership ? cmpTargetOwnership.GetOwner() : INVALID_PLAYER;
+		if (order == "Attack" && this.camouflage && this.concealed)
+			this.UpdateRevealedTo();
+
 		if (order == "Attack" && this.concealed &&
 		    targetOwner != INVALID_PLAYER && !this.revealedTo.has(targetOwner))
 			cmpAmbush.Arm();
