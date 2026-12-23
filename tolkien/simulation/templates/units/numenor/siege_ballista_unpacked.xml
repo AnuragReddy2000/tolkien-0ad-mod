@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="units/numenor/siege_ballista_packed">
+  <Footprint>
+    <Square width="5.0" depth="9.0"/>
+  </Footprint>
+  <Identity>
+    <Icon>units/rome/siege_ballista.png</Icon>
+  </Identity>
+  <Pack>
+    <Entity>units/numenor/siege_ballista_packed</Entity>
+    <State>unpacked</State>
+  </Pack>
+  <UnitMotion>
+    <WalkSpeed>0.001</WalkSpeed>
+  </UnitMotion>
+  <VisualActor>
+    <Actor>units/romans/siege_ballista_med.xml</Actor>
+  </VisualActor>
+</Entity>

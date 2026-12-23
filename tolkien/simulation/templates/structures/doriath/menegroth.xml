@@ -38,11 +38,10 @@
   <Obstruction>
     <Static width="24.0" depth="24.0"/>
   </Obstruction>
-  <Researcher>
-    <Technologies datatype="tokens">
-      doriath_girdle_of_melian
-    </Technologies>
-  </Researcher>
+  <!-- No Researcher override and no girdle tech: The Girdle Deepens aura
+       above is unconditional while Menegroth stands, like the other
+       wonders' effects. The inherited wonder_population_cap research
+       from template_structure_wonder remains available. -->
   <Sound>
     <SoundGroups>
       <select>interface/select/building/sel_tholos.xml</select>

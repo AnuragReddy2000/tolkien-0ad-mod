@@ -1,3 +1,4 @@
+.tmp_engine/
 .tmp_vanilla/
 __pycache__/
 *.py[cod]

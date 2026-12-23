@@ -30,17 +30,19 @@
   <Health>
     <Max>220</Max>
   </Health>
-  <!-- Pack disabled for v1: the stonethrower base's Time-only Pack block is
-       completed by packed/unpacked child pairs in vanilla; with no packed
-       variant of its own, the catapult stays unpacked — mobile and able to
-       fire with no pack dance. -->
-  <Pack disable=""/>
+  <!-- Vanilla packed/unpacked pair: trained packed (mobile, cannot fire);
+       unpacks in place to shoot and stops moving. Pack Time is inherited
+       from template_unit_siege_stonethrower and sped up by siege_pack_unpack. -->
+  <Pack>
+    <Entity>units/mordor/siege_catapult_unpacked</Entity>
+    <State>packed</State>
+  </Pack>
   <Identity>
     <Civ>mordor</Civ>
     <SelectionGroupName>units/mordor/siege_catapult</SelectionGroupName>
     <GenericName>Siege Catapult</GenericName>
     <SpecificName>Engine of the Iron-works</SpecificName>
-    <Icon>units/hele/siege_lithobolos.png</Icon>
+    <Icon>units/hele/siege_lithobolos_packed.png</Icon>
     <Tooltip>Area siege; weak if reached. Needs spotters at full range.</Tooltip>
   </Identity>
   <Promotion disable=""/>
@@ -57,6 +59,6 @@
     <WalkSpeed>6.0</WalkSpeed>
   </UnitMotion>
   <VisualActor>
-    <Actor>units/hellenes/siege_lithobolos_med.xml</Actor>
+    <Actor>units/athenians/siege_rock_packed.xml</Actor>
   </VisualActor>
 </Entity>

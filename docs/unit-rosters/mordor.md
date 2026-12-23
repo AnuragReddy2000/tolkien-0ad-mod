@@ -16,7 +16,7 @@ This page records roles only; it is not a second balance target.
 | Black Uruk | `champion_uruk` | City-phase elite infantry |
 | Mountain Troll | `infantry_troll` | Metal-cheap bred beast; pure-melee club siege support (Breeding Pits) |
 | Olog-hai | `champion_olog_hai` | Champion troll; dread slows enemy attack cadence |
-| Siege Catapult | `siege_catapult` | Area siege |
+| Siege Catapult | `siege_catapult_packed` | Area siege |
 | Grond | `siege_grond` | Structure-only champion ram |
 | Sauron, Gothmog, Khamûl | `hero_*` | Distinct late-game hero roles |
 

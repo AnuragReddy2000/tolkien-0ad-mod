@@ -1,9 +1,9 @@
 # Unit balance specification
 
-**Version:** 1.4
+**Version:** 1.5
 **Baseline date:** 2026-11-01
 **Engine target:** 0 A.D. 0.28
-**Status:** Working v1.4 implementation baseline; effective-stat inventory and in-game validation remain open.
+**Status:** Working v1.5 implementation baseline; effective-stat inventory and in-game validation remain open.
 
 This is the canonical balance reference for the five implemented factions:
 Doriath, Lindon, Mordor, Moria, and Númenor. The XML templates are the
@@ -51,6 +51,18 @@ and role targets here when implementation begins.
   (`props/units/weapons/troll_club.xml`) is attached at `weapon_R`, and the
   troll mesh now emits the `weapon_R` prop point. XML, CSV, and faction docs
   reconciled; in-game playtest pending.
+- v1.5 (2026-12-14) Moria female laborer: added `support_female_worker`
+  ("Moria Woman"), trained at the Civil Centre alongside `support_worker`.
+  Identical gameplay stats (75 HP, 50 Food, same
+  `template_unit_support_female_citizen` parent and gather/build kit); the
+  change is visual only — stout dress body (stock `f_dress` with the
+  SX1.16/SY1.16/SZ0.82 dwarf transform), Moria-recolored dress texture,
+  vanilla female heads and female animation set. Affected templates:
+  `units/moria/support_female_worker`,
+  `structures/moria/civil_centre` (Trainer). XML/JSON validation clean
+  apart from the 10 pre-existing duplicate phase-tech genericName errors;
+  headless engine autostart as Moria runs with an empty
+  `interestinglog.html`; in-game playtest pending.
 
 Future changes should increment this document's version and record the
 reason, affected templates, and verification status in its short history.
@@ -165,7 +177,7 @@ the continuation plan.
 | Doriath Guardian `infantry_guardian` | Hold-line / dual axes | 155 | 9 Hack / 1000ms | — | 3/3/13 | 60/40/0/15 | 14 | Forest armour +2/+2/+2 (5/5/15 in forest); visual animation follow-up required |
 | Doriath Sentinel `infantry_sentinel` | Long-range support / bow | 115 | 10 Pierce / 2000ms | 75 | 2/4/10 | 60/40/0/10 | 16 | Long-range cadence exception |
 | March-warden `champion_marchwarden` | Champion / stealth bow | 205 | 16 Pierce / 1250ms | 70 | 6/6/20 | 80/60/0/80 | 20 | Forest camouflage; +10% forest move; nearby enemy vision aura |
-| Doriath Saboteur `infantry_saboteur` | Demolition | 100 | 5 Hack / 2500ms | 4 | 2/2/15 | 70/40/0/20 | 20 | 10x vs structures; restricted vs units |
+| King's Guard `champion_swordsman` | Champion / sword | 200 | 14 Hack / 750ms | — | 6/6/20 | 80/60/0/80 | 20 | Forest camouflage; fortress melee champion (structures are the Ent's job) |
 | Thingol `hero_thingol` | Hero / melee | 1000 | 22 Hack / 1000ms | — | 12/12/25 | 200/150/0/200 | 50 | Command aura |
 | Beleg `hero_beleg` | Hero / bow | 1000 | 27 Pierce / 1500ms | 78 | 6/6/25 | 200/200/0/150 | 50 | Guidance aura |
 | Melian `hero_melian` | Hero / healer | 900 | — | — | 12/12/25 | 250/0/100/150 | 50 | Girdle aura and healing |
@@ -201,7 +213,7 @@ the continuation plan.
 | Sauron `hero_sauron` | Hero / crush | 1500 | 26 Hack + 30 Crush / 2200ms | — | 15/15/30 | 400/0/0/600 | 60 | Boss exception; strong Morgul Dread aura |
 | Gothmog `hero_gothmog` | Hero / melee | 1000 | 26 Hack / 750ms | — | 12/12/25 | 250/0/0/250 | 50 | Fury + strong Morgul Dread auras |
 | Khamûl `hero_khamul` | Hero cavalry / melee | 1200 | 26 Hack / 1000ms | — | 11/9/25 | 300/0/0/300 | 50 | Hunt + strong Morgul Dread auras |
-| Siege Catapult `siege_catapult` | Siege | 220 | 75 Crush / 5000ms | 180 | 2/5/8 | 0/100/0/100 | 25 | Area attack |
+| Siege Catapult `siege_catapult_packed` | Siege | 220 | 75 Crush / 5000ms | 180 | 2/5/8 | 0/100/0/100 | 25 | Area attack |
 | Grond `siege_grond` | Siege | 260 | 90 Crush / 5000ms | 6.5 | 2/6/8 | 0/120/0/120 | 35 | Structure-only breacher |
 
 ### Moria
@@ -210,8 +222,7 @@ the continuation plan.
 |---|---|---:|---|---:|---|---|---:|---|
 | Tunnel Runner `infantry_runner` | Mobile melee / sword | 100 | 6 Hack / 750ms | — | 2/2/10 | 40/25/0/5 | 10 | |
 | Moria Spearman `infantry_spearman` | Spear infantry | 130 | 4 Hack + 3 Pierce / 1000ms | — | 4/3/15 | 45/35/0/10 | 12 | 2.5x vs Cavalry |
-| Moria Battle Dwarf `infantry_dwarf` | Melee / sword | 140 | 8 Hack / 750ms | — | 4/3/15 | 50/30/0/15 | 12 | |
-| Moria Guardsman `infantry_guardsman` | Hold-line / sword | 140 | 8 Hack / 750ms | — | 4/4/15 | 50/30/0/20 | 14 | |
+| Moria Guardsman `infantry_guardsman` | Hold-line / sword | 140 | 8 Hack / 750ms | — | 4/4/15 | 50/30/0/20 | 14 | Sole basic swordsman (Battle Dwarf removed as a duplicate) |
 | Moria Axe-Thrower `infantry_archer` | Short-range skirmisher / throwing axe | 75 | 10 Hack + 4 Pierce / 1500ms | 40 | 1/2/10 | 45/25/0/5 | 12 | |
 | Mountain Ranger `infantry_ranger` | Scout / throwing axe | 95 | 10 Hack + 4 Pierce / 1500ms | 40 | 2/2/10 | 50/30/0/10 | 14 | 3x vs Animal |
 | Moria Breaker `infantry_breaker` | Bruiser / sword | 190 | 11 Hack + 15 Crush / 1000ms | — | 6/5/15 | 70/30/0/40 | 15 | |
@@ -249,10 +260,10 @@ template inheritance and trainer references still need auditing.
 | Faction | Additional template IDs | Known direct combat/economy values |
 |---|---|---|
 | Doriath | `ship_fishing`, `siege_ent`, `support_healer`, `support_trader`, `support_worker` | Ent: 420 HP, 40 Crush / 4500ms at range 80 (2x vs structures); melee 12 Hack + 10 Crush / 2500ms; cost 100/100/0/50, population 3. Worker: 65 HP, 50 Food. |
-| Lindon | `ship_fire_galley`, `ship_fishing`, `ship_merchant`, `siege_bolt_thrower`, `support_healer`, `support_trader`, `support_worker`, `swan_ship` | Bolt-Thrower: 180 HP, 50 Pierce / 5000ms at range 165; cost 0/120/0/120, population 2. Swan Ship: 800 HP, 20 capacity, cost 0/150/0/80, population 2. |
-| Mordor | `support_trader`, `support_worker`; `siege_catapult` and `siege_grond` are summarized above but absent from the CSV; `eye_seer` is spawned by the Eye | Snaga: 55 HP, 2 Hack / 2000ms; cost 35 Food. |
-| Moria | `siege_engineer`, `siege_ram`, `support_provisions_cart`, `support_trader`, `support_worker` | Siege Engineer: 180 HP, 4 Hack + 65 Crush / 4500ms; cost 0/100/0/70, population 2. Steam Ram: 320 HP, 80 Crush / 4000ms; cost 0/120/0/80, population 3. Provisions Cart: 150 HP, cost 60/40/0/0. Laborer: 75 HP, 50 Food. |
-| Númenor | `fishing_boat`, `ship_juggernaut`, `ship_siege`, `ship_warship`, `siege_ballista`, `support_healer`, `support_trader`, `support_worker`, `trading_ship` | Steel-Bow Ballista: 220 HP, 60 Pierce / 5000ms at range 185; cost 0/150/0/150, population 3. Siege Ship: 1200 HP, 40 Pierce + 30 Crush / 6000ms at range 170; cost 0/250/0/250, population 3. |
+| Lindon | `ship_fire_galley`, `ship_fishing`, `ship_merchant`, `siege_bolt_thrower_packed`, `support_healer`, `support_trader`, `support_worker`, `swan_ship` | Bolt-Thrower: 180 HP, 50 Pierce / 5000ms at range 165; cost 0/120/0/120, population 2. Swan Ship: 800 HP, 20 capacity, cost 0/150/0/80, population 2. |
+| Mordor | `support_trader`, `support_worker`; `siege_catapult_packed` and `siege_grond` are summarized above but absent from the CSV; `eye_seer` is spawned by the Eye | Snaga: 55 HP, 2 Hack / 2000ms; cost 35 Food. |
+| Moria | `siege_engineer`, `siege_ram`, `support_female_worker`, `support_provisions_cart`, `support_trader`, `support_worker` | Siege Engineer: 180 HP, 4 Hack + 65 Crush / 4500ms; cost 0/100/0/70, population 2. Steam Ram: 320 HP, 80 Crush / 4000ms; cost 0/120/0/80, population 3. Provisions Cart: 150 HP, cost 60/40/0/0. Laborer: 75 HP, 50 Food. Woman (`support_female_worker`): identical 75 HP, 50 Food. |
+| Númenor | `fishing_boat`, `ship_juggernaut`, `ship_siege`, `ship_warship`, `siege_ballista_packed`, `support_healer`, `support_trader`, `support_worker`, `trading_ship` | Steel-Bow Ballista: 220 HP, 60 Pierce / 5000ms at range 185; cost 0/150/0/150, population 3. Siege Ship: 1200 HP, 40 Pierce + 30 Crush / 6000ms at range 170; cost 0/250/0/250, population 3. |
 
 Ship, trader, and healer rows above may inherit important values from their
 vanilla parent templates. A full audit must resolve those values rather than
@@ -308,10 +319,13 @@ comparison before treating them as final balance.
   Orc-class units. Additional enemy fear and bonuses against
   workers/isolated targets from earlier faction notes are intentionally
   excluded.
-- **Moria Mithril Core:** depletion conversion to a permanent 50%-yield
-  metal shaft is implemented. Worker-presence/upkeep requirements remain
-  deferred. The separate Mithril Deep-Shaft structure also has a metal
-  trickle, and Deep Delving adds +15% stone/metal gathering.
+- **Moria Mithril Core:** a metal node depleted by a dwarven-civ gatherer
+  inside that player's territory becomes a player-owned Deep Shaft
+  foundation (scaffolding) that Moria builders must raise; the 60m
+  hand-placement spacing rule does not apply to grown shafts.
+  Worker-presence/upkeep requirements remain deferred. The
+  Mithril Deep-Shaft structure also has a metal trickle, and Deep Delving
+  adds +15% stone/metal gathering.
 - **Moria tunnels:** current effects are +7% movement near tunnel mouths and
   a separate global +5% infantry movement technology. Restricting the bonus
   to linked tunnels only remains deferred.

@@ -38,6 +38,9 @@ notes identify the specific source files. Wildfire Games:
 [wildfiregames.com](https://wildfiregames.com/).
 
 - Erebor and Moria stout Dwarf meshes: `art/meshes/skeletal/tolkien/*_CREDITS.txt`.
+- Moria female dwarf dress mesh and skin: sidecars in
+  `art/meshes/skeletal/tolkien/moria_dwarf_female_stout_dress_CREDITS.txt` and
+  `art/textures/skins/skeletal/tolkien/moria_female_CREDITS.txt`.
 - Moria building texture reskins: [Moria structures](art/textures/skins/structural/tolkien/moria_structures_CREDITS.txt).
 - The Moria Mithril Deep-Shaft portrait: [Moria icon](art/textures/ui/session/portraits/structures/moria_icons_CREDITS.txt).
 - Custom head meshes derive from public-game assets; their exact sources are
@@ -55,6 +58,8 @@ notes identify the specific source files. Wildfire Games:
   [helmet mesh](art/meshes/props/new/rome_montefortino_olog_hai_CREDITS.txt).
 - Mordor structure skin recolors:
   [Mordor structures](art/textures/skins/structural/tolkien/mordor_structures_CREDITS.txt).
+- Doriath Ent Grove stone ring, scaled from the public Celt stonehenge mesh:
+  [Ent Grove ring](art/meshes/structural/tolkien/ent_grove_ring_CREDITS.txt).
 
 The mod also references many base-game actors, icons, and audio files by path
 instead of bundling copies of them. Those remain part of the installed 0 A.D.

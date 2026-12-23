@@ -37,14 +37,19 @@
   <Health>
     <Max>220</Max>
   </Health>
-  <!-- Pack disabled for v1: stays unpacked, mobile and able to fire, like the Mordor catapult. -->
-  <Pack disable=""/>
+  <!-- Vanilla packed/unpacked pair: trained packed (mobile, cannot fire);
+       unpacks in place to shoot and stops moving. Pack Time is inherited
+       from template_unit_siege_boltshooter and sped up by siege_pack_unpack. -->
+  <Pack>
+    <Entity>units/numenor/siege_ballista_unpacked</Entity>
+    <State>packed</State>
+  </Pack>
   <Identity>
     <Civ>numenor</Civ>
     <SelectionGroupName>units/numenor/siege_ballista</SelectionGroupName>
     <GenericName>Steel-Bow Ballista</GenericName>
     <SpecificName>Engine of the King's Warworks</SpecificName>
-    <Icon>units/rome/siege_ballista.png</Icon>
+    <Icon>units/rome/siege_ballista_packed.png</Icon>
     <Tooltip>Long-range precision engine; greater range and velocity than standard bolt-shooters. Weak if reached.</Tooltip>
   </Identity>
   <Promotion disable=""/>
@@ -61,6 +66,6 @@
     <WalkSpeed>6.0</WalkSpeed>
   </UnitMotion>
   <VisualActor>
-    <Actor>units/romans/siege_ballista_med.xml</Actor>
+    <Actor>units/romans/siege_rock_packed.xml</Actor>
   </VisualActor>
 </Entity>

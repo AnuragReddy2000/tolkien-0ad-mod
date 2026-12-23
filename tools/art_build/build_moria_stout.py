@@ -14,7 +14,7 @@ Bodies (stock -> mod stout; armored short shares the Erebor bake):
 Textures (Moria palette: dark bronze + charcoal):
   moria_iron_01, moria_leather_01, moria_cloth_01
 Actors (art/actors/units/moria/):
-  infantry_dwarf (axeman, LP helm), infantry_guardsman (sword, LP helm),
+  infantry_guardsman (sword, LP helm),
   infantry_spearman (spear, LP helm), infantry_archer (bow, no helm),
   infantry_ranger (throwing axe, no helm), support_worker (miner, no helm)
 Helm rule: melee line wears the LP war-helm; scouts/archers/workers don't.
@@ -153,47 +153,40 @@ def gen_textures():
     log("textures done")
 
 
-MELEE_ANIMS = """    <variant file="biped/base_swordsman_2hand_relax.xml"/>
-    <variant file="biped/attack_capture.xml"/>
-    <variant file="biped/attack_slaughter.xml"/>
-    <variant file="biped/death_infantry.xml"/>"""
-SPEAR_ANIMS = """    <variant file="biped/base_spearman_relax.xml"/>
-    <variant file="biped/attack_capture.xml"/>
-    <variant file="biped/attack_slaughter.xml"/>
-    <variant file="biped/death_infantry.xml"/>"""
-ARCHER_ANIMS = """    <variant file="biped/base_archer_relax.xml"/>
-    <variant file="biped/attack_ranged_archer.xml"/>
-    <variant file="biped/death_infantry.xml"/>"""
-RANGER_ANIMS = """    <variant file="biped/base_skirmisher.xml"/>
-    <variant file="biped/attack_ranged_javelinist.xml"/>
-    <variant file="biped/death_infantry.xml"/>"""
-WORKER_ANIMS = """    <variant file="biped/base_swordsman_2hand_relax.xml"/>
-    <variant file="biped/carry_food.xml"/>
-    <variant file="biped/carry_meat.xml"/>
-    <variant file="biped/carry_wood.xml"/>
-    <variant file="biped/carry_stone.xml"/>
-    <variant file="biped/carry_metal.xml"/>
-    <variant file="biped/approach_tree.xml"/>
-    <variant file="biped/approach_grain.xml"/>
-    <variant file="biped/approach_fruit.xml"/>
-    <variant file="biped/approach_meat.xml"/>
-    <variant file="biped/approach_rock.xml"/>
-    <variant file="biped/approach_ore.xml"/>
-    <variant file="biped/approach_ruins.xml"/>
-    <variant file="biped/approach_praise.xml"/>
-    <variant file="biped/attack_capture.xml"/>
-    <variant file="biped/attack_slaughter.xml"/>
-    <variant file="biped/gather_tree.xml"/>
-    <variant file="biped/gather_grain.xml"/>
-    <variant file="biped/gather_fruit.xml"/>
-    <variant file="biped/gather_meat.xml"/>
-    <variant file="biped/gather_rock.xml"/>
-    <variant file="biped/gather_ore.xml"/>
-    <variant file="biped/gather_ruins.xml"/>
-    <variant file="biped/gather_praise.xml"/>
-    <variant file="biped/build.xml"/>
-    <variant file="biped/build_farm.xml"/>
-    <variant file="biped/death_infantry.xml"/>"""
+# Full vanilla animation set for every Moria unit (melee/ranged/worker):
+# base (+ ranged attack) & carry/approach in one group, idle marker,
+# capture/slaughter, gather & build variants in the next - mirroring the
+# stock swordsman actor layout so all infantry can gather and build.
+def anim_groups(base_variant, ranged_variant=None):
+    carry = ["carry_food", "carry_meat", "carry_wood", "carry_stone",
+             "carry_metal"]
+    approach = ["approach_tree", "approach_grain", "approach_fruit",
+                "approach_meat", "approach_rock", "approach_ore",
+                "approach_ruins", "approach_praise"]
+    gather = ["gather_tree", "gather_grain", "gather_fruit", "gather_meat",
+              "gather_rock", "gather_ore", "gather_ruins", "gather_praise"]
+    lines = ["  <group>",
+             f'    <variant file="biped/{base_variant}.xml"/>']
+    if ranged_variant:
+        lines.append(f'    <variant file="biped/{ranged_variant}.xml"/>')
+    lines += [f'    <variant file="biped/{v}.xml"/>' for v in carry + approach]
+    lines += ["  </group>", "  <group>",
+              '    <variant frequency="1" name="Idle"/>',
+              '    <variant file="biped/attack_capture.xml"/>',
+              '    <variant file="biped/attack_slaughter.xml"/>']
+    lines += [f'    <variant file="biped/{v}.xml"/>' for v in gather]
+    lines += ['    <variant file="biped/build.xml"/>',
+              '    <variant file="biped/build_farm.xml"/>',
+              '    <variant file="biped/death_infantry.xml"/>',
+              "  </group>"]
+    return "\n".join(lines)
+
+
+MELEE_ANIMS = anim_groups("base_swordsman_2hand_relax")
+SPEAR_ANIMS = anim_groups("base_spearman_relax")
+ARCHER_ANIMS = anim_groups("base_archer_relax", "attack_ranged_archer")
+RANGER_ANIMS = anim_groups("base_skirmisher", "attack_ranged_axethrower")
+WORKER_ANIMS = MELEE_ANIMS
 
 HELM = '        <prop actor="props/units/helmets/erebor_helm.xml" attachpoint="helmet"/>\n'
 HEAD = ('        <prop actor="props/units/heads/erebor_head.xml" attachpoint="head"/>\n'
@@ -201,10 +194,6 @@ HEAD = ('        <prop actor="props/units/heads/erebor_head.xml" attachpoint="he
 
 # (actor file, mesh, texture, extra props, anims) - HEAD always included
 UNITS = [
-    ("infantry_dwarf.xml", "skeletal/tolkien/erebor_dwarf_stout.dae",
-     "skeletal/tolkien/moria_iron_01.png",
-     '        <prop actor="props/units/weapons/axe_double.xml" attachpoint="weapon_R"/>\n',
-     MELEE_ANIMS, True),
     ("infantry_guardsman.xml", "skeletal/tolkien/erebor_dwarf_stout.dae",
      "skeletal/tolkien/moria_iron_01.png",
      '        <prop actor="props/units/weapons/elf_sword.xml" attachpoint="weapon_R"/>\n',
@@ -245,9 +234,7 @@ def write_actor(fname, mesh, tex, weapon_prop, anims, helm):
             '      </textures>\n'
             '    </variant>\n'
             '  </group>\n'
-            '  <group>\n'
             f'{anims}\n'
-            '  </group>\n'
             '  <material>player_trans_norm_spec.xml</material>\n'
             '</actor>\n')
     out = os.path.join(MOD, "art", "actors", "units", "moria", fname)

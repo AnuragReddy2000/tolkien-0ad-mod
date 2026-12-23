@@ -16,7 +16,7 @@ This page records roles only; it is not a second balance target.
 | Mithlond Border Rider | `cavalry_border_rider` | Light cavalry skirmisher; not shock cavalry |
 | Swan Ship | `swan_ship` | Transport and full-cost infantry reinforcement |
 | Fire Galley, Fishing Boat, Merchant Ship | `ship_*` | Naval combat, fishing, and trade |
-| Elven Bolt-Thrower | `siege_bolt_thrower` | Precision anti-siege engine |
+| Elven Bolt-Thrower | `siege_bolt_thrower_packed` | Precision anti-siege engine |
 | Vanguard Saboteur | `infantry_saboteur` | Fortress-trained structure demolition |
 
 Lindon fields light border cavalry only, not champion or shock cavalry.

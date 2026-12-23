@@ -25,4 +25,11 @@
   <VisualActor>
     <Actor>structures/seleucids/fortress.xml</Actor>
   </VisualActor>
+  <!-- The wallset auto-derives its "fort" piece as structures/{civ}/fortress;
+       wall placement validates every piece, so the fortress must carry a
+       WallPiece (Length/Indent as vanilla Athens). -->
+  <WallPiece>
+    <Length>24.0</Length>
+    <Indent>7.6</Indent>
+  </WallPiece>
 </Entity>

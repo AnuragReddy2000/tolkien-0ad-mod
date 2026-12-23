@@ -25,8 +25,12 @@
     <Max>1000</Max>
     <Type>metal.ore</Type>
     <MaxGatherers>12</MaxGatherers>
+    <!-- Mithril Core: a node depleted by a dwarven-civ gatherer inside
+         that player's territory becomes a Deep Shaft foundation owned by
+         that player (see ResourceSupply.ConvertDepletedMetal). <Civ> is
+         the space-separated list of dwarven civs entitled to this. -->
     <DeepShaft>
-      <Template>gaia/ore/mithril_deep_shaft</Template>
+      <Template>structures/moria/mithril_shaft</Template>
       <Civ>moria</Civ>
     </DeepShaft>
   </ResourceSupply>

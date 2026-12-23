@@ -102,12 +102,12 @@ ResourceSupply.prototype.Schema =
 		"</element>" +
 	"</optional>" +
 	"<optional>" +
-		"<element name='DeepShaft' a:help='Tolkien mod (Moria Mithril Core): when this supply is exhausted by gatherers of the given civ, it is replaced by the given template instead of being destroyed.'>" +
+		"<element name='DeepShaft' a:help='Tolkien mod (Moria Mithril Core): when this supply is exhausted by a gatherer of one of the given (dwarven) civs while the node stands in the territory of the gatherer owner, an uncommitted foundation of the given building template replaces it instead of being destroyed, owned by the depleting player.'>" +
 			"<interleave>" +
 				"<element name='Template' a:help='Template of the replacement entity.'>" +
 					"<text/>" +
 				"</element>" +
-				"<element name='Civ' a:help='Only a gatherer owned by this civ triggers the conversion.'>" +
+				"<element name='Civ' a:help='Space-separated civ codes of the dwarven civs whose gatherers trigger the conversion (territory ownership also required).'>" +
 					"<text/>" +
 				"</element>" +
 			"</interleave>" +
@@ -337,9 +337,15 @@ ResourceSupply.prototype.Change = function(change)
  * Tolkien mod (Moria Mithril Core).
  *
  * When a metal supply carrying a <DeepShaft> template marker is exhausted,
- * and the last gatherers working it belong to the configured civ, replace
- * the node with the deep-shaft template (a permanent, half-yield metal
- * source) instead of destroying it.
+ * and the last gatherers working it belong to one of the configured
+ * dwarven civs, and the node stands inside that gatherer's owner's
+ * territory at depletion time, replace the depleted node with an
+ * uncommitted foundation of the Deep Shaft building instead of destroying
+ * it. The foundation belongs to the player whose gatherer mined the last
+ * unit; their builders raise it (scaffolding first) into the permanent
+ * shaft. This deliberately bypasses the 60m hand-placement spacing rule
+ * (BuildRestrictions) — the vein's location decides, not the placement
+ * grid — and charges no resources: the node itself was the investment.
  *
  * Determinism: gatherer lists are append-ordered arrays and
  * ChangeEntityTemplate is a scripted rename — no RNG, no wall-clock time.
@@ -352,13 +358,29 @@ ResourceSupply.prototype.ConvertDepletedMetal = function()
 	if (!this.template.DeepShaft || this.converted)
 		return false;
 
-	// A Deep Shaft inherits the marker from template_gaia_ore but must never
-	// convert again (that would refill itself for free).
+	// A Deep Shaft foundation/building must never convert again (that
+	// would refill itself for free).
 	const cmpTemplateManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_TemplateManager);
-	if (cmpTemplateManager.GetCurrentTemplateName(this.entity) == this.template.DeepShaft.Template)
+	const currentTemplate = cmpTemplateManager.GetCurrentTemplateName(this.entity);
+	if (currentTemplate == this.template.DeepShaft.Template ||
+		currentTemplate == "foundation|" + this.template.DeepShaft.Template)
 		return false;
 
 	const cmpPlayerManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_PlayerManager);
+
+	// Dwarven civs entitled to grow a Deep Shaft from a depleted node
+	// (space-separated civ codes in the template marker).
+	const dwarvenCivs = (this.template.DeepShaft.Civ || "").split(/\s+/).filter(Boolean);
+
+	// The node must stand in the depleting player's territory when it is
+	// exhausted: dwarves only deepen veins they actually hold. Territory
+	// ownership is sampled once, at this entity's position.
+	const cmpPosition = Engine.QueryInterface(this.entity, IID_Position);
+	const cmpTerritoryManager = Engine.QueryInterface(SYSTEM_ENTITY, IID_TerritoryManager);
+	if (!cmpPosition || !cmpTerritoryManager)
+		return false;
+	const pos = cmpPosition.GetPosition2D();
+	const territoryOwner = cmpTerritoryManager.GetOwner(pos.x, pos.y);
 
 	// The player who actually mined the last unit decides: check active
 	// gatherers first, then tasked ones, in list order.
@@ -368,16 +390,38 @@ ResourceSupply.prototype.ConvertDepletedMetal = function()
 		if (!cmpOwnership || cmpOwnership.GetOwner() == INVALID_PLAYER)
 			continue;
 
-		const cmpPlayerIdentity = Engine.QueryInterface(
-			cmpPlayerManager.GetPlayerByID(cmpOwnership.GetOwner()), IID_Identity);
+		const owner = cmpOwnership.GetOwner();
 
-		if (!cmpPlayerIdentity || cmpPlayerIdentity.GetCiv() != this.template.DeepShaft.Civ)
+		// Inside the depleting player's own territory (neutral land and
+		// enemy territory never convert).
+		if (territoryOwner != owner)
+			continue;
+
+		const cmpPlayerIdentity = Engine.QueryInterface(
+			cmpPlayerManager.GetPlayerByID(owner), IID_Identity);
+
+		if (!cmpPlayerIdentity || dwarvenCivs.indexOf(cmpPlayerIdentity.GetCiv()) == -1)
 			continue;
 
 		// Set before the rename so OnEntityRenamed does not copy the empty
-		// amount onto the fresh Deep Shaft.
+		// amount onto the fresh foundation.
 		this.converted = true;
-		ChangeEntityTemplate(this.entity, this.template.DeepShaft.Template);
+
+		const foundation = ChangeEntityTemplate(
+			this.entity, "foundation|" + this.template.DeepShaft.Template);
+		if (foundation == INVALID_ENTITY)
+			return false;
+
+		// Hand the foundation to the depleting player (mirrors the order in
+		// TryConstructBuilding: ownership first, then initialise).
+		const cmpFoundationOwnership = Engine.QueryInterface(foundation, IID_Ownership);
+		if (cmpFoundationOwnership)
+			cmpFoundationOwnership.SetOwner(owner);
+
+		const cmpFoundation = Engine.QueryInterface(foundation, IID_Foundation);
+		if (cmpFoundation)
+			cmpFoundation.InitialiseConstruction(this.template.DeepShaft.Template);
+
 		return true;
 	}
 	return false;

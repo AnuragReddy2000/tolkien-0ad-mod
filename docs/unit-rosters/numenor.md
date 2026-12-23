@@ -17,7 +17,7 @@ This page records roles only; it is not a second balance target.
 | Númenórean Royal Guard | `infantry_guard_king` | Elite anchor |
 | Steel-bow Archer | `champion_archer` | Long-range champion archer |
 | Warship, Juggernaut, Siege Ship, Fishing Boat, Trading Ship | `ship_*` | Naval combat, fishing, and trade |
-| Steel-Bow Ballista | `siege_ballista` | Long-range precision siege |
+| Steel-Bow Ballista | `siege_ballista_packed` | Long-range precision siege |
 | Elendil, Isildur, Ar-Pharazôn | `hero_*` | Command, melee, and naval heroes |
 
 Númenor fields scout cavalry only: no shock or champion cavalry. Its

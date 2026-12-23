@@ -9,9 +9,8 @@
       <metal>0</metal>
     </Resources>
   </Cost>
-  <!-- Compact grove: the Stonehenge ring props were dropped from the actor,
-       leaving only the tree-grove heart, so the footprint is ~1/3 of the old
-       wonder-scale one (Circle 30 / 55x55 -> Circle 17.3 / 31.8x31.8). -->
+  <!-- Stone ring around a tree grove: the actor's scaled Celt stonehenge
+       ring is 30m across, inside this footprint (Circle 17.3 / 31.8x31.8). -->
   <Footprint replace="">
     <Circle radius="17.3"/>
     <Height>20.0</Height>

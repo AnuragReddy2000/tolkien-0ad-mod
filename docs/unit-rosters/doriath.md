@@ -14,7 +14,7 @@ This page records roles only; it is not a second balance target.
 | Guard of the Caves | `infantry_guardian` | Durable hold-line fighter; dual axes, no shield |
 | Doriath Sentinel | `infantry_sentinel` | Long-range archer support |
 | March-warden | `champion_marchwarden` | Forest-camouflaged bow champion; retains enemy-vision aura |
-| Doriath Saboteur | `infantry_saboteur` | Structure demolition; cannot attack units |
+| King's Guard | `champion_swordsman` | Fortress melee champion swordsman; forest camouflage |
 | Ent-ally | `siege_ent` | Rare organic siege and melee support |
 
 Doriath has no cavalry or mechanical siege. The Hunter's Cache and other

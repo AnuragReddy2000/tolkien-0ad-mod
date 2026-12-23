@@ -22,8 +22,11 @@
     <SpecificName>Provision Hall</SpecificName>
   </Identity>
   <!-- Dwarves abandoned farming for mining and trade: no grain techs
-       (plows/training/fertilizer). Keeps wicker baskets (wild foraging,
-       not farming) so the early berry line still has one upgrade. -->
+       (plows/training/fertilizer). Token lists append to the parent's on
+       template merge, so the inherited farmstead tech list must be
+       cleared first (disable) and only the base-phase gathering boost
+       (wicker baskets, wild foraging - not farming) re-added. -->
+  <Researcher disable=""/>
   <Researcher>
     <Technologies datatype="tokens">gather_wicker_baskets</Technologies>
   </Researcher>

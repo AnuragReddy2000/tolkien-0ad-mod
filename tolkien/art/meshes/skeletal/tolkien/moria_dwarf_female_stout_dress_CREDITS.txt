@@ -1,0 +1,2 @@
+B+C body: derived from 0 A.D. public stock mesh skeletal/new/f_dress.dae (female citizen dress body; CC BY-SA 3.0, Wildfire Games - see ASSET-CREDITS.md).
+Baked stout scale X*1.16 Y*1.16 Z*0.82 (same transform as moria_dwarf_stout_tunic.dae); bone names unchanged so all stock female biped/* animation variants keep working.

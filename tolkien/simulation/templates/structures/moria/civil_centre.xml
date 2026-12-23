@@ -13,12 +13,16 @@
       phase_city_{civ}
       moria_deep_delving
       moria_stone_halls
+      unlock_shared_los
+      unlock_spies
+      spy_counter
     </Technologies>
   </Researcher>
   <Trainer>
-    <!-- Village-phase muster only: laborer + durable basics + mountain scout + supply cart. Elites come from the Fortress. -->
+    <!-- Village-phase muster only: laborers (male + female dwarf) + durable basics + mountain scout + supply cart. Elites come from the Fortress. -->
     <Entities datatype="tokens">
       units/{civ}/support_worker
+      units/{civ}/support_female_worker
       units/{civ}/infantry_guardsman
       units/{civ}/infantry_spearman
       units/{civ}/infantry_ranger

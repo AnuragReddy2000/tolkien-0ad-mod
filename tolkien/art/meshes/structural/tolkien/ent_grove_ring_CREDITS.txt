@@ -1,0 +1,7 @@
+Derivative of the 0 A.D. public art mesh 'celt_stonehenge_new' (the Celt
+stonehenge monument, art/meshes/structural/celt_stonehenge_new.dae in the
+public mod), Copyright (C) 2009 Wildfire Games, licensed CC BY-SA 3.0.
+
+Changes: PMD vertex coordinates scaled 0.561x (53.5m ring -> 30m ring) with
+tools/art_build/pmd_tool.py so the stones fit the Ent Grove template's
+31.8m obstruction; no other changes. Prop points unchanged (root at origin).

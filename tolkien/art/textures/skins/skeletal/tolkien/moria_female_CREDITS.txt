@@ -1,0 +1,4 @@
+Moria female-civilian skin is a recolored derivative of 0 A.D. public Spartan female texture (skeletal/spart/female_03.png), using the same skin/cloth HSV recipe as moria_cloth_01.png / moria_leather_01.png.
+Source art Copyright (C) 2009 Wildfire Games; CC BY-SA 3.0:
+https://creativecommons.org/licenses/by-sa/3.0/
+Generated outputs: moria_female_dress_01.png.

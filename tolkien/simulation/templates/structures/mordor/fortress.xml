@@ -6,7 +6,9 @@
     <Civ>mordor</Civ>
     <SpecificName>Black Fortress</SpecificName>
   </Identity>
-  <Researcher disable=""/>
+  <!-- No Researcher override: inherits the standard fortress technologies
+       (Will to Fight, Murder Holes, Professional Garrisons) from
+       template_structure_military_fortress, as the other civs' fortresses do. -->
   <Trainer>
     <!-- Elites and heroes only. Basic Orcs and trolls come from the Breeding Pits, siege from the Siege Works. -->
     <Entities datatype="tokens">
@@ -20,4 +22,11 @@
   <VisualActor>
     <Actor>structures/mordor/fortress.xml</Actor>
   </VisualActor>
+  <!-- The wallset auto-derives its "fort" piece as structures/{civ}/fortress;
+       wall placement validates every piece, so the fortress must carry a
+       WallPiece (Length/Indent as vanilla Athens). -->
+  <WallPiece>
+    <Length>24.0</Length>
+    <Indent>7.6</Indent>
+  </WallPiece>
 </Entity>

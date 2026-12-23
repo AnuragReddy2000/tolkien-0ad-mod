@@ -5,7 +5,15 @@
     <SpecificName>Siege Hall</SpecificName>
     <Tooltip>Chokepoint breaching works. Steam rams and sapping teams — no open-air catapults.</Tooltip>
   </Identity>
-  <Researcher disable=""/>
+  <Researcher>
+    <Technologies datatype="tokens">
+      siege_attack
+      siege_cost_time
+      siege_health
+      siege_pack_unpack
+      siege_bolt_accuracy
+    </Technologies>
+  </Researcher>
   <!-- Siege roster per siege_recommendations.md / docs/factions/moria.md:
        Steam-powered Ram + Siege Engineer crew (sapping Breaker at Barracks).
        No stonethrower/catapult, no bolt-thrower, no siege tower. -->

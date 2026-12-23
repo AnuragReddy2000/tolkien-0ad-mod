@@ -7,6 +7,17 @@
   <Population>
     <Bonus>10</Bonus>
   </Population>
+  <!-- replace="" stops the parent token list appending: its Kush
+       fertility-festival variant passes civ requirements for mod civs
+       and duplicates the generic festival (same name/tooltip, new icon). -->
+  <Researcher>
+    <Technologies datatype="tokens" replace="">
+      health_civilians_01
+      pop_house_01
+      pop_house_02
+      unlock_civilians_house_generic
+    </Technologies>
+  </Researcher>
   <Trainer disable=""/>
   <VisualActor>
     <Actor>structures/seleucids/house.xml</Actor>

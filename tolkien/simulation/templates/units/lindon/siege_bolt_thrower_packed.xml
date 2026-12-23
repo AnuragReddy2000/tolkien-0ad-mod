@@ -37,14 +37,19 @@
   <Health>
     <Max>180</Max>
   </Health>
-  <!-- Pack disabled for v1: stays unpacked, mobile and able to fire, like the Mordor catapult. -->
-  <Pack disable=""/>
+  <!-- Vanilla packed/unpacked pair: trained packed (mobile, cannot fire);
+       unpacks in place to shoot and stops moving. Pack Time is inherited
+       from template_unit_siege_boltshooter and sped up by siege_pack_unpack. -->
+  <Pack>
+    <Entity>units/lindon/siege_bolt_thrower_unpacked</Entity>
+    <State>packed</State>
+  </Pack>
   <Identity>
     <Civ>lindon</Civ>
     <SelectionGroupName>units/lindon/siege_bolt_thrower</SelectionGroupName>
     <GenericName>Elven Bolt-Thrower</GenericName>
     <SpecificName>Engine of the Havens</SpecificName>
-    <Icon>units/hele/siege_oxybeles.png</Icon>
+    <Icon>units/hele/siege_oxybeles_packed.png</Icon>
     <Tooltip>Precise counter-siege engine; snipes high-value targets. Weak if reached. No wall-breaker.</Tooltip>
   </Identity>
   <Promotion disable=""/>
@@ -61,6 +66,6 @@
     <WalkSpeed>6.5</WalkSpeed>
   </UnitMotion>
   <VisualActor>
-    <Actor>units/hellenes/siege_oxybeles.xml</Actor>
+    <Actor>units/athenians/siege_spear_packed.xml</Actor>
   </VisualActor>
 </Entity>

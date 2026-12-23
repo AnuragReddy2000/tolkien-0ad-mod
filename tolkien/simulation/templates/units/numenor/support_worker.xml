@@ -29,6 +29,6 @@
     <Icon>units/athen/support_civilian.png</Icon>
   </Identity>
   <VisualActor>
-    <Actor>units/romans/infantry_swordsman_servus.xml</Actor>
+    <Actor>units/romans/citizen_{phenotype}.xml</Actor>
   </VisualActor>
 </Entity>

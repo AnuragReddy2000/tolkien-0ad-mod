@@ -7,6 +7,11 @@
   </Identity>
   <Researcher>
     <Technologies datatype="tokens">
+      siege_attack
+      siege_cost_time
+      siege_health
+      siege_pack_unpack
+      siege_bolt_accuracy
       mordor_engines_of_morgoth
     </Technologies>
   </Researcher>
@@ -15,7 +20,7 @@
        + pure-melee club-wielding Mountain Trolls (Fortress). -->
   <Trainer>
     <Entities datatype="tokens">
-      units/{civ}/siege_catapult
+      units/{civ}/siege_catapult_packed
       units/{civ}/siege_grond
     </Entities>
   </Trainer>

@@ -35,6 +35,7 @@
         <Spread>1.5</Spread>
         <Gravity>9.81</Gravity>
         <FriendlyFire>false</FriendlyFire>
+        <LaunchPoint y="6"/>
         <ActorName>props/units/weapons/rock.xml</ActorName>
         <ImpactActorName>props/units/weapons/rock_explosion.xml</ImpactActorName>
         <ImpactAnimationLifetime>0.4</ImpactAnimationLifetime>

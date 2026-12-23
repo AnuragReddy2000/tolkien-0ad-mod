@@ -25,11 +25,6 @@
 			"Description": "The hidden Sindarin woodland realm of King Thingol and Melian. Doriath relies on concealment, ambush, and prepared forest ground; it is less comfortable in open-field battles.",
 			"Technologies": [
 				{
-					"Name": "Girdle of Melian",
-					"History": "Melian's girdle folds the mist about the Thousand Caves, and no foe may pass the thresholds of Thingol unseen.",
-					"Description": "Menegroth +33% health and +25% vision."
-				},
-				{
 					"Name": "Green-weave Training",
 					"History": "The Green-elves of Doriath learn to move between trunks without stirring a leaf, and to see all while being seen by none.",
 					"Description": "Scouts +15% vision."
@@ -110,7 +105,7 @@
 		{
 			"Name": "Menegroth",
 			"History": "The Thousand Caves are the hidden halls and seat of King Thingol.",
-			"Description": "Doriath's wonder deepens the Girdle around it and researches the Girdle of Melian."
+			"Description": "Doriath's wonder deepens the Girdle around it for as long as it stands."
 		},
 		{
 			"Name": "Grove of the Shepherds",

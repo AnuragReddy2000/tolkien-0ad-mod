@@ -5,14 +5,22 @@
     <SpecificName>Works of the Havens</SpecificName>
     <Tooltip>Elven bolt-thrower works. Precise counter-siege engines only — no heavy catapults.</Tooltip>
   </Identity>
-  <Researcher disable=""/>
+  <Researcher>
+    <Technologies datatype="tokens">
+      siege_attack
+      siege_cost_time
+      siege_health
+      siege_pack_unpack
+      siege_bolt_accuracy
+    </Technologies>
+  </Researcher>
   <!-- Siege roster per siege_recommendations.md / docs/factions/lindon.md:
        Elven Bolt-Thrower ONLY (counter-siege / high-value sniping).
        No stonethrower/catapult, no ram, no siege tower.
        Walls are answered via Vanguard Saboteurs / Singing-arrows, not here. -->
   <Trainer>
     <Entities datatype="tokens">
-      units/{civ}/siege_bolt_thrower
+      units/{civ}/siege_bolt_thrower_packed
     </Entities>
   </Trainer>
   <VisualActor>

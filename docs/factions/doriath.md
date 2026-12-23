@@ -54,11 +54,11 @@ Finalized tree (kept): Phase I — CC, House, Storehouse, Farmstead, Field, Ench
 
 - concealed scouts; ambush infantry; long-range skirmishers; elite woodland defenders; elite ranged support.
 
-Implemented roles: Laiquendi Skirmisher (stealth javelin), Sindar Axeman (basic axe infantry without anti-cavalry bonus), March-warden (stealth bow champion), Guard of the Caves (dual axes, no shield), Saboteur (structure demolition; cannot attack units), and Ent-ally (organic siege). The Green-weave Scout is a fast foot scout with forest camouflage and an animal bonus. No Stables or mounted units.
+Implemented roles: Laiquendi Skirmisher (stealth javelin), Sindar Axeman (basic axe infantry without anti-cavalry bonus), March-warden (stealth bow champion), King's Guard (fortress melee champion swordsman of Thingol's household guard), Guard of the Caves (dual axes, no shield), and Ent-ally (organic siege). The Green-weave Scout is a fast foot scout with forest camouflage and an animal bonus. No Stables or mounted units.
 
 ### Siege — none mechanical (per `siege_recommendations.md`)
 Hidden kingdom that never marches outward to besiege — no mechanical siege, stealth + environmental manipulation instead.
-Finalized: Elven Saboteurs approach enemy buildings camouflaged to plant destructive charges; rare Ent-allies / Huorns serve as organic siege champions for walls.
+Finalized: rare Ent-allies / Huorns serve as organic siege champions for walls; the King's Guard champions fight units, not buildings.
 
 ## Heroes
 

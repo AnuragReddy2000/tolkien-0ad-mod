@@ -14,6 +14,9 @@
       phase_town_{civ}
       phase_city_{civ}
       mordor_orc_cookhouses
+      unlock_shared_los
+      unlock_spies
+      spy_counter
     </Technologies>
   </Researcher>
   <Trainer>

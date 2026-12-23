@@ -5,9 +5,10 @@
     <SpecificName>Hall of the Deep Guard</SpecificName>
   </Identity>
   <Researcher disable=""/>
+  <!-- Five basic types, matching the other Tolkien civs. Battle Dwarf was
+       removed: it duplicated the Guardsman (same HP/attack, less armour). -->
   <Trainer>
     <Entities datatype="tokens">
-      units/{civ}/infantry_dwarf
       units/{civ}/infantry_guardsman
       units/{civ}/infantry_spearman
       units/{civ}/infantry_archer

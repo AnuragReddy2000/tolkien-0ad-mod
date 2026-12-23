@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Entity parent="template_structure_economic_storehouse">
+<!-- Deep Shaft mine: a metal/stone drop site only. NOT a storehouse: it
+     deliberately does not inherit template_structure_economic_storehouse,
+     so it researches nothing (no storehouse or mining upgrades). Mining
+     technologies live on the regular Supply Vault (storehouse). -->
+<Entity parent="template_structure_economic">
+  <AlertRaiser>
+    <List datatype="tokens">Civilian</List>
+    <RaiseAlertRange>50</RaiseAlertRange>
+    <EndOfAlertRange>100</EndOfAlertRange>
+    <SearchRange>100</SearchRange>
+  </AlertRaiser>
   <Cost>
     <BuildTime>30</BuildTime>
     <Resources>
@@ -9,36 +19,32 @@
       <metal>0</metal>
     </Resources>
   </Cost>
+  <Health>
+    <Max>800</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_stone_3x3</SpawnEntityOnDeath>
+  </Health>
   <Identity>
     <Civ>moria</Civ>
-    <!-- NOT a general storehouse: metal + stone only (no wood/food). -->
+    <!-- Metal + stone drop site only (no wood/food classes, unlike a storehouse). -->
     <Classes datatype="tokens">DropsiteMetal DropsiteStone DeepShaft CivSpecific</Classes>
     <SpecificName>Mithril Deep-Shaft</SpecificName>
     <Icon>structures/moria_mithril_shaft.png</Icon>
-    <Tooltip>Delves too greedily and too deep: trickles metal while it stands. Accepts metal and stone drop-offs only, and researches mining technologies only. Shafts must stand 60m apart. Destroy them to cut the flow.</Tooltip>
+    <Tooltip>Delves too greedily and too deep: trickles metal while it stands. Accepts metal and stone drop-offs only, and researches nothing. Shafts placed by hand must stand 60m apart. Destroy them to cut the flow.</Tooltip>
     <Requirements>
       <Techs datatype="tokens">phase_town</Techs>
     </Requirements>
   </Identity>
-  <Researcher>
-    <Technologies datatype="tokens">
-      gather_mining_servants
-      gather_mining_serfs
-      gather_mining_slaves
-      gather_mining_wedgemallet
-      gather_mining_shaftmining
-      gather_mining_silvermining
-    </Technologies>
-  </Researcher>
+  <RallyPoint disable=""/>
   <ResourceDropsite>
     <Types>stone metal</Types>
     <Sharable>true</Sharable>
   </ResourceDropsite>
-  <!-- Spacing + spam control: shafts must stand 60m apart (same pattern
+  <!-- Spacing + spam control for hand-placed shafts: 60m apart (same pattern
        as stock towers: own-class MinDistance, proven in
-       template_structure_defensive_tower). No MatchLimit (owner decision);
-       upkeep via negative trickle is schema-forbidden. Cost + territory +
-       slow payback do the rest; raiding shafts stays the counterplay. -->
+       template_structure_defensive_tower). Shafts grown from depleted metal
+       nodes bypass this check (see ResourceSupply.ConvertDepletedMetal).
+       No MatchLimit (owner decision); cost + territory + slow payback do
+       the rest; raiding shafts stays the counterplay. -->
   <BuildRestrictions>
     <Category>DeepShaft</Category>
     <Distance>
@@ -55,12 +61,22 @@
     </Rates>
     <Interval>2000</Interval>
   </ResourceTrickle>
+  <TerritoryInfluence>
+    <Root>false</Root>
+    <Radius>20</Radius>
+    <Weight>30000</Weight>
+  </TerritoryInfluence>
+  <Vision>
+    <Range>20</Range>
+  </Vision>
   <VisualActor>
     <!-- Mine mouth + cart/track diorama with the vanilla Carthaginian
          storehouse prop parked in the yard south-west of the mouth
          (attachpoint 'prop-yard' baked into deep_shaft.dae, rotated so its
-         arcade faces the yard). -->
+         arcade faces the yard). FoundationActor is sized to the 28x22
+         obstruction footprint (scaffolding while under construction). -->
     <Actor>structures/moria/mine.xml</Actor>
+    <FoundationActor>structures/fndn_9x7.xml</FoundationActor>
   </VisualActor>
   <!-- Diorama is ~30u wide, ~23u deep (mine + storehouse): footprint covers
        it, with the stock-tower MinDistance rule unchanged. -->

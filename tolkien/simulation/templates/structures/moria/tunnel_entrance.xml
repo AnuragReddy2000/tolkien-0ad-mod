@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Entity parent="template_structure_military_fortress">
+<!-- Tunnel Mouth: a logistics building in its own right. It must NOT
+     inherit template_structure_military_fortress: no fortress attack,
+     garrison arrows, research, training, capture weighting, or 80m
+     fortress proximity rules. Garrisoning exists only so units can ride
+     the deep ways (see RallyPoint TunnelLink transfer in
+     simulation/components/RallyPoint.js). -->
+<Entity parent="template_structure_military">
   <Footprint>
     <Square width="12.0" depth="11.0"/>
     <Height>9.0</Height>
@@ -13,13 +19,31 @@
       <metal>0</metal>
     </Resources>
   </Cost>
+  <GarrisonHolder>
+    <Max>20</Max>
+    <!-- Riders only (plus support/siege travelling with the warband). -->
+    <List datatype="tokens">Support Infantry Cavalry Siege</List>
+  </GarrisonHolder>
+  <Health>
+    <Max>1500</Max>
+    <SpawnEntityOnDeath>decay|rubble/rubble_stone_4x4</SpawnEntityOnDeath>
+  </Health>
   <Identity>
     <Civ>moria</Civ>
     <SpecificName>Tunnel Mouth</SpecificName>
-    <Classes datatype="tokens">CivSpecific</Classes>
+    <Classes datatype="tokens">TunnelMouth CivSpecific</Classes>
     <Icon>structures/moria_tunnel_entrance.png</Icon>
     <Tooltip>Link to another Tunnel Mouth with a rally point, then garrison units to send them through the deep ways after about 5 seconds. Arrivals emerge outside, on foot. Destroy linked mouths to cut the network.</Tooltip>
+    <Requirements>
+      <Techs datatype="tokens">phase_town</Techs>
+    </Requirements>
   </Identity>
+  <BuildRestrictions>
+    <Category>TunnelMouth</Category>
+  </BuildRestrictions>
+  <Vision>
+    <Range>20</Range>
+  </Vision>
   <Obstruction>
     <Static width="10.0" depth="9.0"/>
   </Obstruction>
@@ -33,6 +57,7 @@
   </RallyPoint>
   <VisualActor>
     <Actor>structures/moria/tunnel_entrance.xml</Actor>
+    <FoundationActor>structures/fndn_4x3.xml</FoundationActor>
   </VisualActor>
   <WallPiece>
     <Length>12.0</Length>

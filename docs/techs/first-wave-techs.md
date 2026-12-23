@@ -48,7 +48,7 @@ and one late-game tech.
 |---|---|---|---|---|---|---|---|---|
 | Economic | `doriath_wardens_glade` | Farmstead | Town | 150 food 100 wood | 45 s | Worker | +15% food and wood gather rate | Raid farms/woodlines; Doriath fields no cavalry |
 | Infantry/ranged | `doriath_sindar_forging` | Forge | Town | 200 food 200 metal | 45 s | Infantry, Champion | +1 Hack attack | Ranged and cavalry punish weak melee |
-| Identity | `doriath_girdle_of_melian` | Menegroth | City | 300 stone 100 metal | 60 s | Menegroth, Girdle | +33% Menegroth health, +25% vision; Menegroth projects the stronger Girdle while standing | Raze Menegroth; effect is structure-projected, not forest-density-scaled |
+| Identity | — (wonder aura, not a tech) | Menegroth | City | — | — | Enemy units near Menegroth | The Girdle Deepens: −15% movement speed, −20% vision while Menegroth stands | Raze Menegroth; effect is structure-projected, not forest-density-scaled |
 | Town-to-City | `phase_town_doriath` → `phase_city_doriath` | Civic Centre | II / III | vanilla | vanilla | — | Phase progression | Standard phase pressure |
 | Late-game | `doriath_song_of_things_unseen` | Fortress | City | 300 stone 200 metal | 60 s | Structure | +15% building health | Siege and sustained pressure |
 | Extra (identity) | `doriath_green_weave` | Barracks | Town | 100 wood 100 metal | 40 s | Scout | +15% scout vision | Enemy scout superiority, detection |

@@ -6,14 +6,22 @@
     <SpecificName>King's Warworks</SpecificName>
     <Tooltip>Steel-bow ballista works. Long-range precision engines — no stone-throwers or rams.</Tooltip>
   </Identity>
-  <Researcher disable=""/>
+  <Researcher>
+    <Technologies datatype="tokens">
+      siege_attack
+      siege_cost_time
+      siege_health
+      siege_pack_unpack
+      siege_bolt_accuracy
+    </Technologies>
+  </Researcher>
   <!-- Siege roster per siege_recommendations.md / docs/factions/numenor.md:
        Steel-Bow Ballista ONLY on land (greater range/velocity than wooden variants).
        No stonethrower/catapult, no ram, no siege tower.
        Heavy siege power at sea lives on Heavy Siege Ships (dock), not here. -->
   <Trainer>
     <Entities datatype="tokens">
-      units/{civ}/siege_ballista
+      units/{civ}/siege_ballista_packed
     </Entities>
   </Trainer>
   <VisualActor>

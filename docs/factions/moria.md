@@ -9,8 +9,14 @@ Moria is a subterranean fortress and industrial faction defined by durability, t
 ### Mithril Core
 Moria maintains metal extraction beyond a normal depletion point, but the system should require a structure or deep mineral infrastructure. It should not create infinite metal with no cost or effort.
 
-Implemented: depleted metal nodes convert to permanent Deep Shafts yielding
-at 50% of the normal rate. Worker-presence or upkeep requirements are deferred.
+Implemented: a metal node depleted by a dwarven-civ gatherer while the
+node stands in that player's territory becomes a player-owned Deep Shaft
+foundation (scaffolding) that Moria builders must raise into the permanent
+shaft, which then trickles metal like a hand-placed Deep Shaft. Nodes
+depleted outside the gatherer's territory (neutral or enemy land) simply
+vanish. The 60m hand-placement spacing rule does not apply to grown
+shafts — the vein's location decides. Worker-presence or upkeep
+requirements are deferred.
 
 ### Tunnels
 Tunnel entrances support strategic movement, supply, and defense. Tunnels should be visible, captureable, and vulnerable to blockade or sabotage.
