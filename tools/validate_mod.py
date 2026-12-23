@@ -42,6 +42,11 @@ def collect_technologies(errors: list[str]) -> dict[str, tuple[Path, dict[str, A
         data = load_json(path, errors)
         if not isinstance(data, dict):
             continue
+        # Phase techs share display names across civs ("Town Phase" /
+        # "City Phase"), as in vanilla; the engine keys them by filename.
+        # They never appear in faction catalogs, so skip the name index.
+        if path.stem.startswith(("phase_town", "phase_city")):
+            continue
         name = data.get("genericName")
         if not isinstance(name, str) or not name.strip():
             continue
