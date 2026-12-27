@@ -1,11 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Entity parent="template_unit_champion_infantry_swordsman">
+<Entity parent="template_unit_champion_infantry_spearman">
   <Attack>
     <Melee>
       <Damage>
-        <Hack>14</Hack>
+        <Hack>10</Hack>
+        <Pierce>8</Pierce>
       </Damage>
-      <RepeatTime>750</RepeatTime>
+      <RepeatTime>1000</RepeatTime>
+      <Bonuses>
+        <BonusCavalry>
+          <Classes>Cavalry</Classes>
+          <Multiplier>2.5</Multiplier>
+        </BonusCavalry>
+      </Bonuses>
     </Melee>
   </Attack>
   <Cost>
@@ -18,14 +25,16 @@
     </Resources>
   </Cost>
   <Health>
-    <Max>220</Max>
+    <Max>200</Max>
   </Health>
   <Identity>
     <Civ>numenor</Civ>
+    <Classes datatype="tokens">Human Champion Infantry Melee Spearman</Classes>
+    <VisibleClasses datatype="tokens">Melee Spearman</VisibleClasses>
     <SelectionGroupName>units/numenor/infantry_guard_king</SelectionGroupName>
     <GenericName>Númenórean Royal Guard</GenericName>
     <SpecificName>Guard of the King's Tower</SpecificName>
-    <Tooltip>Slow, unbreakable anchor of the Númenórean line. Expensive to replace.</Tooltip>
+    <Tooltip>Champion spear guard of the King's Tower. Anchors the line against cavalry (2.5x). Expensive to replace.</Tooltip>
     <Icon>units/athen/champion_infantry.png</Icon>
   </Identity>
   <Resistance>

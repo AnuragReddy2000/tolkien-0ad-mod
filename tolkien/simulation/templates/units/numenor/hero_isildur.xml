@@ -5,7 +5,7 @@
       <Damage>
         <Hack>24</Hack>
       </Damage>
-      <RepeatTime>1500</RepeatTime>
+      <RepeatTime>1250</RepeatTime>
       <Bonuses>
         <BonusHeroes>
           <Classes>Hero</Classes>

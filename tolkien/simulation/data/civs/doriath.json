@@ -22,7 +22,7 @@
 	"Factions": [
 		{
 			"Name": "Doriath",
-			"Description": "The hidden Sindarin woodland realm of King Thingol and Melian. Doriath relies on concealment, ambush, and prepared forest ground; it is less comfortable in open-field battles.",
+			"Description": "The hidden Sindarin woodland realm of King Thingol and Melian. Doriath relies on concealment, ambush, and prepared forest ground; it is less comfortable in open-field battles. Its coast to the Falas is kept by the Falathrim, whose light skiffs watch the havens of Egwathil and Barad Nimras.",
 			"Technologies": [
 				{
 					"Name": "Green-weave Training",

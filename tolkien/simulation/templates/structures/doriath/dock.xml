@@ -7,6 +7,7 @@
   <Trainer>
     <Entities datatype="tokens">
       units/{civ}/ship_fishing
+      units/{civ}/ship_warship
     </Entities>
   </Trainer>
   <VisualActor>

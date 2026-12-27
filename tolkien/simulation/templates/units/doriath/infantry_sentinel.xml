@@ -25,7 +25,7 @@
   <Attack>
     <Ranged>
       <Damage>
-        <Pierce>10</Pierce>
+        <Pierce>14</Pierce>
       </Damage>
       <MaxRange>75</MaxRange>
       <RepeatTime>2000</RepeatTime>

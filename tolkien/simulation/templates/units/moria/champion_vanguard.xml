@@ -10,11 +10,11 @@
     </Melee>
   </Attack>
   <Cost>
-    <BuildTime>24</BuildTime>
+    <BuildTime>20</BuildTime>
     <Resources>
       <food>80</food>
       <wood>40</wood>
-      <stone>50</stone>
+      <stone>0</stone>
       <metal>80</metal>
     </Resources>
   </Cost>

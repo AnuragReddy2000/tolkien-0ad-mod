@@ -33,8 +33,8 @@
   <Cost>
     <BuildTime>10</BuildTime>
     <Resources>
-      <food>30</food>
-      <wood>10</wood>
+      <food>35</food>
+      <wood>15</wood>
       <stone>0</stone>
       <metal>0</metal>
     </Resources>
@@ -50,7 +50,7 @@
     <GenericName>Orc Warrior</GenericName>
     <SpecificName>Warrior of the Black Land</SpecificName>
     <Icon>units/rome/infantry_swordsman.png</Icon>
-    <Tooltip>Cheap mass infantry. Trains 15% faster; loses 1v1 to quality troops.</Tooltip>
+    <Tooltip>Cheap mass infantry. Loses 1v1 to quality troops.</Tooltip>
   </Identity>
   <Promotion>
     <Entity>units/mordor/infantry_warrior_a</Entity>

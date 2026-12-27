@@ -29,6 +29,12 @@
         <Pierce>0</Pierce>
       </Damage>
       <RepeatTime>1000</RepeatTime>
+      <Bonuses>
+        <BonusCavalry>
+          <Classes>Cavalry</Classes>
+          <Multiplier>1.75</Multiplier>
+        </BonusCavalry>
+      </Bonuses>
     </Melee>
   </Attack>
   <Cost>
@@ -49,7 +55,7 @@
     <GenericName>Sindar Axeman</GenericName>
     <SpecificName>Sindar Axeman of Doriath</SpecificName>
     <Icon>units/rome/infantry_swordsman.png</Icon>
-    <Tooltip>Medium Sindar axe infantry. No longer has a spear's anti-cavalry bonus.</Tooltip>
+    <Tooltip>Medium Sindar axe infantry. A warden's hedge against cavalry (1.75x), not a spearman's 2.5x.</Tooltip>
   </Identity>
   <Promotion>
     <Entity>units/doriath/infantry_spearman_a</Entity>

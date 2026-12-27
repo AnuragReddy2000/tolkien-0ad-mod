@@ -3,8 +3,8 @@
 	"radius": 30,
 	"affects": ["Infantry"],
 	"modifications": [
-		{ "value": "Health/RegenRate", "add": 2 }
+		{ "value": "Health/RegenRate", "add": 1 }
 	],
 	"auraName": "Vilya's Rest",
-	"auraDescription": "Nearby infantry regenerate +2 health per second."
+	"auraDescription": "Nearby infantry regenerate +1 health per second."
 }

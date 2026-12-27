@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Entity parent="template_unit_ship_warship_arrow">
+  <Attack>
+    <Ranged>
+      <Damage>
+        <Pierce>18</Pierce>
+      </Damage>
+      <MaxRange>70</MaxRange>
+      <RepeatTime>1750</RepeatTime>
+    </Ranged>
+  </Attack>
+  <Cost>
+    <BuildTime>28</BuildTime>
+    <Population>2</Population>
+    <Resources>
+      <food>0</food>
+      <wood>150</wood>
+      <stone>0</stone>
+      <metal>60</metal>
+    </Resources>
+  </Cost>
+  <Health>
+    <Max>750</Max>
+  </Health>
+  <Identity>
+    <Civ>doriath</Civ>
+    <SelectionGroupName>units/doriath/ship_warship</SelectionGroupName>
+    <GenericName>Falas Skiff</GenericName>
+    <SpecificName>War-skiff of the Falathrim</SpecificName>
+    <Tooltip>Light coastal war-skiff crewed by the Falathrim of the Falas, the coast-dwellers of Thingol's realm. Swift and cheap; outmatched by Númenórean first-rates in a straight fight.</Tooltip>
+    <Icon>units/hele/ship_arrow.png</Icon>
+  </Identity>
+  <Resistance>
+    <Entity>
+      <Damage>
+        <Hack>5</Hack>
+        <Pierce>10</Pierce>
+        <Crush>10</Crush>
+      </Damage>
+    </Entity>
+  </Resistance>
+  <UnitMotion>
+    <WalkSpeed>11.0</WalkSpeed>
+  </UnitMotion>
+  <VisualActor>
+    <!-- Reuses the Lindon swan-ship bireme hull for the slice. -->
+    <Actor>structures/elven_bireme.xml</Actor>
+  </VisualActor>
+</Entity>

@@ -5,10 +5,13 @@ targeting **0 A.D. Release 28 (0.28.0)**.
 
 ## Learn about the project
 
-The [project site](https://anuragreddy2000.github.io/tolkien-0ad-mod/) introduces
-the design and explains the setting, identity, and gameplay rationale behind
-each civilization, including concepts that are not yet playable. See also the
-project's [design documents](docs/).
+The [project site](https://anuragreddy2000.github.io/tolkien-0ad-mod/) is a
+plain-English guide to the mod: who each people is, the story behind the
+choices that shape them, and how they play, including concepts that are not
+yet playable. Exact figures live in the game's civilization overview and
+structure tree. The working design notes also live in `docs/` in this
+repository; they are excluded from the site build (`docs/_config.yml`) and
+are not published.
 To enable deployment, set the repository's **Settings → Pages → Build and
 deployment → Source** to **GitHub Actions**.
 
@@ -57,7 +60,7 @@ tolkien-0ad-mod/
 │   ├── mod.json
 │   ├── simulation/       # civs, technologies, templates, scripts
 │   └── art/              # actors, meshes, animations, textures
-├── docs/                 # GitHub Pages site and design documentation
+├── docs/                 # GitHub Pages guide; internal design notes (not published)
 ├── tools/                # validation, packaging, and art-pipeline scripts
 └── .github/workflows/    # CI packaging and Pages deployment
 ```

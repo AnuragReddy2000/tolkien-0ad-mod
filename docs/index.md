@@ -3,26 +3,64 @@ layout: page
 title: Tolkien 0 A.D. Mod
 ---
 
-# A familiar strategy game, seen through Middle-earth
+# Middle-earth, the 0 A.D. way
 
-This project is an unofficial, fan-made total conversion for [0 A.D.](https://play0ad.com/). It keeps the game's familiar economy, three phases, unit production, and counterplay, while giving each civilization a different reason to build, fight, and expand.
+Welcome. This is a fan-made mod that brings Tolkien's world into
+[0 A.D.](https://play0ad.com/), the free strategy game of ancient cities
+and armies.
 
-You do not need to know Tolkien's history to follow the designs. Each civilization page introduces who the people are, where they fit in the setting, and how that context becomes a readable strategy-game identity.
+If you know 0 A.D., you already know how to play. You gather food, wood,
+stone and metal, grow your settlement step by step, train soldiers, and
+try to knock the other side's city down. What changes here is *who* you
+are playing as. Each people of Middle-earth has its own way of fighting,
+its own heroes, and its own reasons for the choices it makes.
 
-## Start here
+This guide explains those peoples in plain words: who they are, what
+their stories suggest, and how that shows up when you play them. You do
+not need to have read Tolkien to enjoy it, and the exact numbers live
+where they belong — in the civilization overview and structure tree
+inside the game itself.
 
-- [Civilizations: setting, play style, and design rationale](civilizations.md)
-- [Project overview and shared design principles](overview.md)
-- [All faction design documents](factions/README.md)
-- [Implementation roadmap](implementation-roadmap.md)
-- [Asset attributions and licensing notes](https://github.com/AnuragReddy2000/tolkien-0ad-mod/blob/main/tolkien/ASSET-CREDITS.md)
+## Five peoples you can play today
 
-## Current status
+- **[Doriath](guide/doriath.md)** — a hidden Elven kingdom in the deep
+  forest. Hard to find, harder to fight on its own ground.
+- **[Lindon](guide/lindon.md)** — the Elves of the Grey Havens. Few in
+  number, excellent at everything they do, and strong at sea.
+- **[Mordor](guide/mordor.md)** — Sauron's war machine. Cheap soldiers,
+  enslaved workers, and victory by sheer weight of numbers.
+- **[Moria](guide/moria.md)** — Dwarves in a city under the mountain.
+  Slow, stubborn, and very hard to shift once they dig in.
+- **[Númenor](guide/numenor.md)** — the great island kingdom of Men.
+  Disciplined, well-built, and proud of its fleets.
 
-Five civilizations are selectable in the current mod data: **Doriath, Lindon, Mordor, Moria, and Númenor**. They are still under development and are not presented as a fully balanced release. The other seven civilizations are design concepts, not playable factions in the current build.
+## Seven more on the way
 
-The mod targets **0 A.D. Release 28 (0.28.0)**. Players testing the same game need the same mod version enabled.
+[Lothlórien](guide/lothlorien.md), [Erebor](guide/erebor.md), the
+[Iron Hills](guide/iron-hills.md), [Rohan](guide/rohan.md),
+[Gondor and Arnor](guide/gondor-arnor.md), [Harad and Umbar](guide/harad-umbar.md)
+and [Angmar](guide/angmar.md) are planned but not playable yet. Their
+guide pages explain the idea behind each one, so you can see where the
+mod is headed. The [civilizations page](civilizations.md) gathers
+everyone in one place.
 
-## Project and rights
+One thing worth knowing: these peoples come from different ages of
+Middle-earth's history, and here they meet anyway. That is deliberate.
+Think of it as a meeting of armies that the stories keep apart — the fun
+is in seeing how they face each other.
 
-This is a non-commercial fan project and is not affiliated with or endorsed by the Tolkien Estate, Middle-earth Enterprises, or Wildfire Games. Tolkien-related names and setting elements belong to their respective rights holders. Asset-specific credits and licenses are listed separately; the repository's software license does not replace those terms.
+## Getting the mod
+
+The mod is made for **0 A.D. release 28**. Download it from the
+[releases page](https://github.com/AnuragReddy2000/tolkien-0ad-mod/releases),
+pop the `tolkien` folder into your 0 A.D. mods folder, switch it on in
+the Mod Selection screen, and restart the game. If you are playing with
+friends, everyone needs the same mod version.
+
+## A short word on rights
+
+This is a non-commercial fan project, made by fans. It is not affiliated
+with or endorsed by the Tolkien Estate, Middle-earth Enterprises, or
+Wildfire Games, and Tolkien's names and places belong to their
+respective owners. The people who made the artwork and sounds are
+credited in the mod itself.

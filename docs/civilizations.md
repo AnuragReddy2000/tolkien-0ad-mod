@@ -5,78 +5,90 @@ title: Civilizations
 
 # Civilizations
 
-Each civilization is a different answer to a strategy-game question: what does this society value, and what trade-off follows from that value? The game rules are designed to remain understandable even if you have never read Tolkien.
+Every people in this mod answers one simple question in its own way:
+*what does this society value most, and what does it give up to get it?*
 
-**Playable-data status:** Doriath, Lindon, Mordor, Moria, and Númenor are selectable in the current mod. The remaining entries are design concepts only.
+Doriath values staying hidden. Mordor values winning at any cost. Moria
+values holding on. Once you see that, the rest — who they train, what
+they build, and where they struggle — tends to make sense.
 
-## Doriath — the hidden woodland realm
+Five peoples can be played right now. Seven more are planned. Each one
+has its own short guide: the story behind it, how it plays, and the
+people who lead it.
 
-Doriath is a Sindarin Elven kingdom in the ancient land of Beleriand, ruled by Thingol and protected by Melian's supernatural boundary, the Girdle. Its design turns that idea of a guarded forest into concealment, ambush, and area control. Doriath is strongest when it chooses the ground and weakest when forced into an exposed, direct fight.
+## Playable now
 
-[Read the Doriath design](factions/doriath.md).
+### [Doriath](guide/doriath.md)
 
-## Lindon — the western havens
+A hidden Elven kingdom wrapped in a magical mist in the forests of
+Beleriand. Doriath would rather you never find it at all — and if you
+do, it would rather you got lost on the way in. Lovely place to defend,
+uncomfortable place to attack.
 
-Lindon is the coastal refuge of the Elves in the west of Middle-earth, associated with the Grey Havens and the shipwright Círdan. Its small, costly army, strong ships, and careful defensive craft model a people who prize skill and endurance over rapid replacement. It rewards planning around the coast rather than fielding the largest force.
+### [Lindon](guide/lindon.md)
 
-[Read the Lindon design](factions/lindon.md).
+The Elves who stayed behind at the Grey Havens, where the ships for the
+last voyage west are built. They do not field big armies. They field
+good ones, and they look after them well.
 
-## Lothlórien — the guarded forest
+### [Mordor](guide/mordor.md)
 
-Lothlórien is an Elven realm of the great forest, protected by Galadriel and Celeborn. Its concept focuses on observation, ranged strength, and defense shaped by woodland terrain. The design aims to make vision and positioning meaningful without making forest cover an automatic victory.
+Sauron's fortress-land. Mordor does not care about doing things
+beautifully. It cares about having more soldiers than you, more workers
+than you, and more siege engines than you — this afternoon, and again
+tomorrow.
 
-[Read the Lothlórien design](factions/lothlorien.md).
+### [Moria](guide/moria.md)
 
-## Moria — the Dwarrowdelf beneath the mountains
+Khazad-dûm, the great Dwarven city beneath the Misty Mountains, famous
+for its halls, its metal, and its stubbornness. Moria is slow to move
+and determined to stay exactly where it is.
 
-Khazad-dûm, later called Moria, is a vast Dwarven city and mine beneath the Misty Mountains. Its design expresses that underground stronghold through durable infantry, deep resource workings, and linked tunnels. Moria can defend valuable ground exceptionally well, but has no cavalry and is less effective when drawn into open terrain.
+### [Númenor](guide/numenor.md)
 
-[Read the Moria design](factions/moria.md).
+The island kingdom of Men at its height: great shipwrights, great
+builders, soldiers who stand taller and live longer than other Men. A
+proud, orderly, expensive way to play.
 
-## Erebor — the Lonely Mountain
+## Planned, not playable yet
 
-Erebor is the Dwarven kingdom beneath the Lonely Mountain, renowned for its craft and mineral wealth. Its concept makes metal and engineering central to its economy and military. The intended trade-off is powerful equipment and deliberate investment rather than effortless expansion.
+These ideas are wanted, designed, and still to come. Nothing on this
+list can be picked in the game today — the pages simply explain what
+each people is meant to feel like.
 
-[Read the Erebor design](factions/erebor.md).
+### [Lothlórien](guide/lothlorien.md)
 
-## Iron Hills — disciplined Dwarven formations
+The golden forest of Galadriel and Celeborn, where the Elves live up in
+the mallorn trees and watch the woods for miles around.
 
-The Iron Hills are a Dwarven realm east of Erebor, known for coming to its aid in battle. Their design emphasizes compact formations, shielded troops, and field engineering. Heavy units are dependable when organized, but slower movement gives opponents room to choose when to engage.
+### [Erebor](guide/erebor.md)
 
-[Read the Iron Hills design](factions/iron-hills.md).
+The Lonely Mountain of Thorin Oakenshield's people — rich, proud, and
+happy to turn a mountain of treasure into very good weapons.
 
-## Númenor — the island kingdom of Men
+### [The Iron Hills](guide/iron-hills.md)
 
-Númenor was an island kingdom of Men whose people became famed for seafaring, construction, and military power before the island's fall. The design focuses on strong ships, coastal infrastructure, and disciplined, expensive troops. It is a high-quality force, not an unlimited one.
+Dáin Ironfoot's Dwarves, famed for marching in tight, shielded ranks
+and holding whatever ground they choose to stand on.
 
-[Read the Númenor design](factions/numenor.md).
+### [Rohan](guide/rohan.md)
 
-## Rohan — the horse-lords
+The horse-lords of the plains. Rohan settles arguments at a gallop,
+and open grassland is where it wants every battle fought.
 
-Rohan is a kingdom of the plains whose people are closely tied to horses and mounted warfare. Its concept uses mobility, scouting, and well-timed charges as the core of its army. Open ground enables those strengths; restrictive terrain and prepared defenses challenge them.
+### [Gondor and Arnor](guide/gondor-arnor.md)
 
-[Read the Rohan design](factions/rohan.md).
+The two kingdoms of the Dúnedain, heirs of Númenor. One turns north
+toward rangers and rough country; the other turns south toward towers,
+walls and the great white city. One people, two very different answers.
 
-## Gondor and Arnor — the successor kingdoms
+### [Harad and Umbar](guide/harad-umbar.md)
 
-Gondor and Arnor were successor kingdoms founded by the Dúnedain, descendants of Númenor. Their design branches from a shared foundation: a player can lean toward ranger mobility or toward fortified defense. The choice is meant to express two different responses to the same inherited legacy.
+The desert lands and the great corsair port of the south — raiders,
+poison, fast riders, and war elephants with towers on their backs.
 
-[Read the Gondor and Arnor design](factions/gondor-arnor.md).
+### [Angmar](guide/angmar.md)
 
-## Harad and Umbar — southern and maritime powers
-
-Harad describes lands and peoples south of Gondor; Umbar is a major southern port and naval power. Their combined concept explores raiding, trade, ships, and powerful war-beasts. It aims to make mobile pressure and coastal routes matter without reducing these varied peoples to a single stereotype.
-
-[Read the Harad and Umbar design](factions/harad-umbar.md).
-
-## Mordor — Sauron's war machine
-
-Mordor is the fortress-land from which Sauron wages war. Its design centers on expendable Orc forces, vulnerable laborers, siege production, and pressure that grows over time. The counterplay is equally explicit: disrupt the workers, exploit the army's lower individual quality, and avoid letting attrition dictate the battle.
-
-[Read the Mordor design](factions/mordor.md).
-
-## Angmar — the northern shadow
-
-Angmar was a northern realm ruled by the Witch-king and used in the wars against Arnor. Its concept focuses on fear, cold, and temporary supernatural reinforcement. Those powers should create short, answerable moments of pressure rather than a permanent source of free troops.
-
-[Read the Angmar design](factions/angmar.md).
+The Witch-king's northern shadow-realm, built in the long wars against
+the Dúnedain of the north. Cold, fear, and the dead rising to fight
+again for a little while.

@@ -1,6 +1,6 @@
 # Unit balance specification
 
-**Version:** 1.5
+**Version:** 1.6
 **Baseline date:** 2026-11-01
 **Engine target:** 0 A.D. 0.28
 **Status:** Working v1.5 implementation baseline; effective-stat inventory and in-game validation remain open.
@@ -64,6 +64,23 @@ and role targets here when implementation begins.
   headless engine autostart as Moria runs with an empty
   `interestinglog.html`; in-game playtest pending.
 
+- v1.6 (2026-12-27) cross-faction tuning pass: Elrond's Vilya aura
+  +2 → +1 HP/s; Orc Warrior and Orc Spearman cost +5F/+5W each (and the
+  Warrior tooltip's unsupported "trains 15% faster" claim removed);
+  Sauron repeat 2200ms → 1900ms and splash Crush 15 → 25; Sindar Axeman
+  gains a partial 1.75x vs Cavalry; Doriath Sentinel Pierce 10 → 14;
+  Mithril Vanguard loses its Stone cost (train 24s → 20s); Númenor hero
+  repeat 1500ms → 1250ms (Elendil, Isildur, Ar-Pharazôn); Steel-bow
+  Archer HP 140 → 150; Royal Guard respec'd from sword to spear champion
+  (200 HP, 10 Hack + 8 Pierce / 1000ms, 2.5x vs Cavalry); Durin VI
+  1700ms → 1500ms and Fundin 1800ms → 1600ms; Doriath gains the Falas
+  Skiff light warship (750 HP, 18 Pierce / 1750ms, range 70, cost
+  0/150/0/60, pop 2) at its dock, crewed by the Falathrim of the Falas.
+  Deliberately unchanged: Númenor Scout stays Village-phase, and the
+  Lindon Saboteur stays City-phase with the other siege equipment.
+  XML, CSV, and this document reconciled; validator run; in-game
+  playtest pending.
+
 Future changes should increment this document's version and record the
 reason, affected templates, and verification status in its short history.
 Do not recreate parallel versioned numeric roster documents.
@@ -81,7 +98,7 @@ Do not recreate parallel versioned numeric roster documents.
    power comparisons.
 4. The 2026-10-20 plan's “55 base templates / 339 stat changes” statement
    describes that pass, not the entire set of unit templates. The five unit
-   folders contain 89 non-promotion base templates in total. The next audit
+   folders contain 90 non-promotion base templates in total. The next audit
    must classify which are actually trainable, summoned, or support-only,
    then expand the effective-stat export to cover every trainable unit.
 5. Unless explicitly noted, `_a` and `_e` promotion templates inherit their
@@ -172,10 +189,10 @@ the continuation plan.
 |---|---|---:|---|---:|---|---|---:|---|
 | Green-weave Scout `infantry_scout` | Scout / bow | 60 | 5 Pierce / 1250ms | 32 | 1/1/10 | 35/10/0/0 | 10 | 4x vs Animal; +10% forest move |
 | Doriath Hunter `infantry_hunter` | Stealth skirmisher / javelin | 60 | 16 Pierce / 1500ms | 45 | 1/1/10 | 45/20/0/0 | 10 | Forest camouflage; +10% forest move |
-| Sindar Axeman `infantry_spearman` | Basic melee / axe | 110 | 7 Hack / 1000ms | — | 3/3/15 | 45/40/0/5 | 12 | No anti-cavalry bonus |
+| Sindar Axeman `infantry_spearman` | Basic melee / axe | 110 | 7 Hack / 1000ms | — | 3/3/15 | 45/40/0/5 | 12 | 1.75x vs Cavalry (partial, v1.6) |
 | Doriath Ranger `infantry_ranger` | Ambush archer / bow | 85 | 8 Pierce / 1250ms | 65 | 2/2/10 | 50/30/0/5 | 12 | Forest camouflage; +10% forest move |
 | Doriath Guardian `infantry_guardian` | Hold-line / dual axes | 155 | 9 Hack / 1000ms | — | 3/3/13 | 60/40/0/15 | 14 | Forest armour +2/+2/+2 (5/5/15 in forest); visual animation follow-up required |
-| Doriath Sentinel `infantry_sentinel` | Long-range support / bow | 115 | 10 Pierce / 2000ms | 75 | 2/4/10 | 60/40/0/10 | 16 | Long-range cadence exception |
+| Doriath Sentinel `infantry_sentinel` | Long-range support / bow | 115 | 14 Pierce / 2000ms | 75 | 2/4/10 | 60/40/0/10 | 16 | Long-range cadence exception |
 | March-warden `champion_marchwarden` | Champion / stealth bow | 205 | 16 Pierce / 1250ms | 70 | 6/6/20 | 80/60/0/80 | 20 | Forest camouflage; +10% forest move; nearby enemy vision aura |
 | King's Guard `champion_swordsman` | Champion / sword | 200 | 14 Hack / 750ms | — | 6/6/20 | 80/60/0/80 | 20 | Forest camouflage; fortress melee champion (structures are the Ent's job) |
 | Thingol `hero_thingol` | Hero / melee | 1000 | 22 Hack / 1000ms | — | 12/12/25 | 200/150/0/200 | 50 | Command aura |
@@ -194,7 +211,7 @@ the continuation plan.
 | Lindon Champion `champion_infantry` | Champion / sword | 210 | 14 Hack / 750ms | — | 7/7/20 | 80/60/0/80 | 20 | Morale aura |
 | Mithlond Border Rider `cavalry_border_rider` | Light cavalry / bow | 100 | 7.5 Pierce / 1100ms | 55 | 2/1/15 | 100/50/0/0 | 15 | |
 | Círdan `hero_cirdan` | Hero / melee | 1000 | 26 Hack / 750ms | — | 12/12/25 | 200/200/0/200 | 50 | Naval auras |
-| Elrond `hero_elrond` | Hero / melee | 1000 | 26 Hack / 750ms | — | 12/12/25 | 200/150/0/250 | 50 | Vilya's Rest |
+| Elrond `hero_elrond` | Hero / melee | 1000 | 26 Hack / 750ms | — | 12/12/25 | 200/150/0/250 | 50 | Vilya's Rest (+1 HP/s regen aura, v1.6) |
 | Gil-galad `hero_gil_galad` | Hero / spear | 1100 | 26 Hack + 14 Pierce / 1000ms | — | 12/12/25 | 250/200/0/300 | 50 | Spear bonus and aura |
 | Vanguard Saboteur `infantry_saboteur` | Structure demolition | 130 | 2 Hack + 30 Crush / 2500ms | 4 | 3/3/15 | 90/40/0/40 | 25 | Cannot attack units |
 
@@ -202,15 +219,15 @@ the continuation plan.
 
 | Unit / template | Role / weapon | HP | Attack per hit / interval | Range | A | Cost | Time | Notes |
 |---|---|---:|---|---:|---|---|---:|---|
-| Orc Warrior `infantry_warrior` | Basic melee / sword | 90 | 6 Hack / 750ms | — | 2/2/10 | 30/10/0/0 | 10 | |
-| Orc Spearman `infantry_spearman` | Spear infantry | 100 | 3.5 Hack + 2.5 Pierce / 1000ms | — | 2/2/10 | 35/15/0/0 | 10 | 2.5x vs Cavalry |
+| Orc Warrior `infantry_warrior` | Basic melee / sword | 90 | 6 Hack / 750ms | — | 2/2/10 | 35/15/0/0 | 10 | |
+| Orc Spearman `infantry_spearman` | Spear infantry | 100 | 3.5 Hack + 2.5 Pierce / 1000ms | — | 2/2/10 | 40/20/0/0 | 10 | 2.5x vs Cavalry |
 | Orc Archer `infantry_archer` | Archer / bow | 60 | 6 Pierce / 1250ms | 55 | 1/1/10 | 35/15/0/5 | 10 | |
 | Variag Rider `cavalry_variag_rider` | Light cavalry / bow (hired) | 110 | 7 Pierce / 1200ms | 50 | 1/2/15 | 90/50/0/10 | 15 | Mordor's only cavalry; CC-trained citizen-cavalry, no stable |
 | Black Uruk `champion_uruk` | Champion / sword | 180 | 12 Hack / 750ms | — | 5/5/15 | 70/30/0/60 | 24 | |
 | Olog-hai `champion_olog_hai` | Champion troll / Giant Club | 500 | 24 Hack + 24 Crush / 2000ms | 4 | 8/8/20 | 200/60/0/80 | 30 | Morgul Dread aura slows enemy attack |
 | Mountain Troll `infantry_troll` | Siege support / Giant Club | 360 | 20 Hack + 18 Crush / 2200ms | 4 | 6/4/15 | 160/80/0/10 | 20 | Breeding Pits; metal-cheap bred beast |
 | Crebain `scout_crebain` | Flying scout | 120 | No normal attack | — | 30/0/30 | 30/20/0/0 | 10 | Concealed-unit detection |
-| Sauron `hero_sauron` | Hero / crush | 1500 | 26 Hack + 30 Crush / 2200ms | — | 15/15/30 | 400/0/0/600 | 60 | Boss exception; strong Morgul Dread aura |
+| Sauron `hero_sauron` | Hero / crush | 1500 | 26 Hack + 30 Crush / 1900ms | — | 15/15/30 | 400/0/0/600 | 60 | Boss exception; splash 25 Crush r3; strong Morgul Dread aura |
 | Gothmog `hero_gothmog` | Hero / melee | 1000 | 26 Hack / 750ms | — | 12/12/25 | 250/0/0/250 | 50 | Fury + strong Morgul Dread auras |
 | Khamûl `hero_khamul` | Hero cavalry / melee | 1200 | 26 Hack / 1000ms | — | 11/9/25 | 300/0/0/300 | 50 | Hunt + strong Morgul Dread auras |
 | Siege Catapult `siege_catapult_packed` | Siege | 220 | 75 Crush / 5000ms | 180 | 2/5/8 | 0/100/0/100 | 25 | Area attack |
@@ -226,10 +243,10 @@ the continuation plan.
 | Moria Axe-Thrower `infantry_archer` | Short-range skirmisher / throwing axe | 75 | 10 Hack + 4 Pierce / 1500ms | 40 | 1/2/10 | 45/25/0/5 | 12 | |
 | Mountain Ranger `infantry_ranger` | Scout / throwing axe | 95 | 10 Hack + 4 Pierce / 1500ms | 40 | 2/2/10 | 50/30/0/10 | 14 | 3x vs Animal |
 | Moria Breaker `infantry_breaker` | Bruiser / sword | 190 | 11 Hack + 15 Crush / 1000ms | — | 6/5/15 | 70/30/0/40 | 15 | |
-| Mithril Vanguard `champion_vanguard` | Champion / sword | 235 | 13 Hack + 8 Crush / 750ms | — | 7/6/20 | 80/40/50/80 | 24 | |
-| Fundin `hero_fundin` | Hero / melee | 900 | 20 Hack / 1800ms | — | 10/10/25 | 180/50/0/150 | 50 | Providence aura |
+| Mithril Vanguard `champion_vanguard` | Champion / sword | 235 | 13 Hack + 8 Crush / 750ms | — | 7/6/20 | 80/40/0/80 | 20 | |
+| Fundin `hero_fundin` | Hero / melee | 900 | 20 Hack / 1600ms | — | 10/10/25 | 180/50/0/150 | 50 | Providence aura |
 | Náin `hero_nain` | Hero / melee and crush | 1000 | 22 Hack + 12 Crush / 1700ms | — | 12/12/25 | 200/0/50/200 | 50 | Wrath aura |
-| Durin VI `hero_durin` | Hero / melee and crush | 1100 | 20 Hack + 10 Crush / 1700ms | — | 12/12/25 | 200/0/100/200 | 50 | Endurance aura |
+| Durin VI `hero_durin` | Hero / melee and crush | 1100 | 20 Hack + 10 Crush / 1500ms | — | 12/12/25 | 200/0/100/200 | 50 | Endurance aura |
 | Siege Engineer `siege_engineer` | Siege infantry | 180 | 4 Hack + 65 Crush / 4500ms | — | 2/4/7 | 0/100/0/70 | 20 | Population 2; repairs engines |
 | Steam Ram `siege_ram` | Siege | 320 | 80 Crush / 4000ms | 6.5 | 2/50/8 | 0/120/0/80 | 25 | Population 3; structure-only |
 
@@ -242,13 +259,13 @@ the continuation plan.
 | Númenórean Archer `infantry_archer` | Archer / bow | 69 | 8 Pierce / 1250ms | 60 | 1/2/10 | 50/25/0/5 | 10 | |
 | Great Coast Guard `infantry_coast_guard` | Coastal infantry / sword | 114 | 8 Hack / 750ms | — | 3/3/15 | 55/40/0/10 | 12 | |
 | Númenórean Guard `infantry_guard` | Hold-line / sword | 167 | 10 Hack / 1000ms | — | 5/5/15 | 65/40/0/15 | 14 | |
-| Númenórean Scout `cavalry_scout` | Scout cavalry / spear | 110 | 4.5 Hack + 3.5 Pierce / 1000ms | — | 3/2/15 | 80/40/0/5 | 15 | 2.5x vs Cavalry |
+| Númenórean Scout `cavalry_scout` | Scout cavalry / spear | 110 | 4.5 Hack + 3.5 Pierce / 1000ms | — | 3/2/15 | 80/40/0/5 | 15 | 2.5x vs Cavalry; Village-phase by design (v1.6 decision) |
 | Númenórean Champion `champion_infantry` | Champion / sword | 210 | 14 Hack / 750ms | — | 7/7/20 | 85/60/0/80 | 20 | |
-| Númenórean Royal Guard `infantry_guard_king` | Champion / sword | 220 | 14 Hack / 750ms | — | 7/7/20 | 90/60/0/90 | 22 | |
-| Steel-bow Archer `champion_archer` | Champion / bow | 140 | 15 Pierce / 1250ms | 78 | 3/3/20 | 80/60/0/80 | 18 | Cadence aligned to v1.0 bow rule |
-| Isildur `hero_isildur` | Hero / melee | 1000 | 24 Hack / 1500ms | — | 11/11/25 | 200/100/0/200 | 50 | Valour aura |
-| Ar-Pharazôn `hero_pharazon` | Hero / melee | 1050 | 24 Hack / 1500ms | — | 12/12/25 | 250/150/0/300 | 50 | Sea-Kings' Command; Great Armament |
-| Elendil `hero_elendil` | Hero / melee | 1100 | 26 Hack / 1500ms | — | 12/12/25 | 200/150/0/250 | 50 | Command aura |
+| Númenórean Royal Guard `infantry_guard_king` | Champion spear / spear | 200 | 10 Hack + 8 Pierce / 1000ms | — | 7/7/20 | 90/60/0/90 | 22 | 2.5x vs Cavalry (v1.6 respec) |
+| Steel-bow Archer `champion_archer` | Champion / bow | 150 | 15 Pierce / 1250ms | 78 | 3/3/20 | 80/60/0/80 | 18 | Cadence aligned to v1.0 bow rule |
+| Isildur `hero_isildur` | Hero / melee | 1000 | 24 Hack / 1250ms | — | 11/11/25 | 200/100/0/200 | 50 | Valour aura |
+| Ar-Pharazôn `hero_pharazon` | Hero / melee | 1050 | 24 Hack / 1250ms | — | 12/12/25 | 250/150/0/300 | 50 | Sea-Kings' Command; Great Armament |
+| Elendil `hero_elendil` | Hero / melee | 1100 | 26 Hack / 1250ms | — | 12/12/25 | 200/150/0/250 | 50 | Command aura |
 
 ### Other base templates and coverage
 
@@ -259,7 +276,7 @@ template inheritance and trainer references still need auditing.
 
 | Faction | Additional template IDs | Known direct combat/economy values |
 |---|---|---|
-| Doriath | `ship_fishing`, `siege_ent`, `support_healer`, `support_trader`, `support_worker` | Ent: 420 HP, 40 Crush / 4500ms at range 80 (2x vs structures); melee 12 Hack + 10 Crush / 2500ms; cost 100/100/0/50, population 3. Worker: 65 HP, 50 Food. |
+| Doriath | `ship_fishing`, `ship_warship`, `siege_ent`, `support_healer`, `support_trader`, `support_worker` | Ent: 420 HP, 40 Crush / 4500ms at range 80 (2x vs structures); melee 12 Hack + 10 Crush / 2500ms; cost 100/100/0/50, population 3. Falas Skiff (`ship_warship`, v1.6): 750 HP, 18 Pierce / 1750ms at range 70; cost 0/150/0/60, population 2. Worker: 65 HP, 50 Food. |
 | Lindon | `ship_fire_galley`, `ship_fishing`, `ship_merchant`, `siege_bolt_thrower_packed`, `support_healer`, `support_trader`, `support_worker`, `swan_ship` | Bolt-Thrower: 180 HP, 50 Pierce / 5000ms at range 165; cost 0/120/0/120, population 2. Swan Ship: 800 HP, 20 capacity, cost 0/150/0/80, population 2. |
 | Mordor | `support_trader`, `support_worker`; `siege_catapult_packed` and `siege_grond` are summarized above but absent from the CSV; `eye_seer` is spawned by the Eye | Snaga: 55 HP, 2 Hack / 2000ms; cost 35 Food. |
 | Moria | `siege_engineer`, `siege_ram`, `support_female_worker`, `support_provisions_cart`, `support_trader`, `support_worker` | Siege Engineer: 180 HP, 4 Hack + 65 Crush / 4500ms; cost 0/100/0/70, population 2. Steam Ram: 320 HP, 80 Crush / 4000ms; cost 0/120/0/80, population 3. Provisions Cart: 150 HP, cost 60/40/0/0. Laborer: 75 HP, 50 Food. Woman (`support_female_worker`): identical 75 HP, 50 Food. |
@@ -355,7 +372,7 @@ an all-faction power comparison is complete:
 
 1. Inventory all non-promotion templates by actual trainer/building and tag
    each as trainable, summoned, support, civilian, naval, or siege. The five
-   unit directories contain 89 non-promotion base templates; this count is
+   unit directories contain 90 non-promotion base templates; this count is
    not itself a count of trainable units.
 2. Add missing workers, traders, healers, ships, siege engines, the Doriath
    Ent, and other support/special units to a complete effective-stat export.

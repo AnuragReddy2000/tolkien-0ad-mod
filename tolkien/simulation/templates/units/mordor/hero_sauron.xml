@@ -7,13 +7,13 @@
         <Crush>30</Crush>
       </Damage>
       <MaxRange>5</MaxRange>
-      <RepeatTime>2200</RepeatTime>
+      <RepeatTime>1900</RepeatTime>
       <Splash>
         <Shape>Circular</Shape>
         <Range>3</Range>
         <FriendlyFire>false</FriendlyFire>
         <Damage>
-          <Crush>15</Crush>
+          <Crush>25</Crush>
         </Damage>
       </Splash>
       <PreferredClasses datatype="tokens">Unit+!Ship</PreferredClasses>

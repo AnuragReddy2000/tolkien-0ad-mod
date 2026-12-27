@@ -6,7 +6,7 @@
         <Hack>20</Hack>
         <Crush>10</Crush>
       </Damage>
-      <RepeatTime>1700</RepeatTime>
+      <RepeatTime>1500</RepeatTime>
     </Melee>
   </Attack>
   <Auras datatype="tokens">
